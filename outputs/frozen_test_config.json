@@ -13,7 +13,7 @@
     "k": 5
   },
   "mmr": {
-    "lambda": 0.9,
+    "lambda": 0.93,
     "base_popularity_variant": "All training history; count ratings>=4"
   },
   "mf": {

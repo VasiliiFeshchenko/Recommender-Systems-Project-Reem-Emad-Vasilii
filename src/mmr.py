@@ -15,6 +15,9 @@ GENRES = [
     "Mystery", "Romance", "Sci-Fi", "Thriller", "War", "Western",
 ]
 
+# Include both endpoints and every original 0.1-grid point.
+LAMBDA_VALUES = tuple(value / 100 for value in range(101))
+
 
 def build_genre_vectors(movies):
     """Return binary MovieID-indexed genre vectors using the shared encoder."""
@@ -27,6 +30,31 @@ def build_genre_vectors(movies):
     encoded = content_based.encode_genres(movies)
     # Reindex to the complete MovieLens genre vocabulary, even if a genre is absent.
     return encoded.reindex(columns=GENRES, fill_value=0).astype(np.float32)
+
+
+def _prepare_candidates(candidates, genre_vectors):
+    """Clean, sort and normalize one user's candidates independently of lambda."""
+    required = {"MovieID", "Prediction"}
+    missing = required.difference(candidates.columns)
+    if missing:
+        raise ValueError(f"candidates is missing required columns: {sorted(missing)}")
+    if not genre_vectors.index.is_unique:
+        raise ValueError("genre_vectors index (MovieID) must be unique")
+    work = candidates[["MovieID", "Prediction"]].copy()
+    work["Prediction"] = pd.to_numeric(work["Prediction"], errors="coerce")
+    work = work.dropna(subset=["MovieID", "Prediction"])
+    work = work[np.isfinite(work["Prediction"].to_numpy(dtype=float))]
+    work = work[work["MovieID"].isin(genre_vectors.index)]
+    work = work.drop_duplicates("MovieID", keep="first")
+    work = work.sort_values(["Prediction", "MovieID"], ascending=[False, True],
+                            kind="mergesort").reset_index(drop=True)
+    if work.empty:
+        return work
+    work["BasePrediction"] = work["Prediction"].astype(float)
+    low, high = work["BasePrediction"].min(), work["BasePrediction"].max()
+    work["Relevance"] = (1.0 if high == low
+                         else (work["BasePrediction"] - low) / (high - low))
+    return work
 
 
 def mmr_rerank(candidates, genre_vectors, k=10, lambda_=0.5):
@@ -68,37 +96,11 @@ def mmr_rerank(candidates, genre_vectors, k=10, lambda_=0.5):
     # Lambda must be a finite number between 0 and 1.
     if not np.isfinite(lambda_) or not 0.0 <= float(lambda_) <= 1.0:
         raise ValueError("lambda_ must be a finite number between 0 and 1")
-    required = {"MovieID", "Prediction"}
-    missing = required.difference(candidates.columns)
-    if missing:
-        raise ValueError(f"candidates is missing required columns: {sorted(missing)}")
     # Define the columns returned by this function.
     columns = ["MovieID", "Prediction", "BasePrediction", "Relevance", "MMRScore", "Rank"]
-    if candidates.empty:
-        return pd.DataFrame(columns=columns)
-    if not genre_vectors.index.is_unique:
-        raise ValueError("genre_vectors index (MovieID) must be unique")
-    # Keep only MovieID and the original recommendation score.
-    work = candidates[["MovieID", "Prediction"]].copy()
-    # Convert prediction scores to numerical values.
-    # Invalid or missing scores are removed.
-    work["Prediction"] = pd.to_numeric(work["Prediction"], errors="coerce")
-    work = work.dropna(subset=["MovieID", "Prediction"])
-    work = work[np.isfinite(work["Prediction"].to_numpy(dtype=float))]
-    work = work[work["MovieID"].isin(genre_vectors.index)]
-    work = work.drop_duplicates("MovieID", keep="first")
-    work = work.sort_values(["Prediction", "MovieID"], ascending=[False, True], kind="mergesort").reset_index(drop=True)
-    # Return an empty result if no valid candidates remain.
+    work = _prepare_candidates(candidates, genre_vectors)
     if work.empty:
         return pd.DataFrame(columns=columns)
-
-    work["BasePrediction"] = work["Prediction"].astype(float)
-    low = float(work["BasePrediction"].min())
-    high = float(work["BasePrediction"].max())
-    if high == low:
-        work["Relevance"] = 1.0
-    else:
-        work["Relevance"] = (work["BasePrediction"] - low) / (high - low)
 
     movie_ids = work["MovieID"].tolist()
     vectors = genre_vectors.loc[movie_ids].to_numpy(dtype=np.float64, copy=True)
@@ -134,6 +136,62 @@ def mmr_rerank(candidates, genre_vectors, k=10, lambda_=0.5):
     # the MMR sequence regardless of the numerical magnitude/sign of MMRScore.
     out["Prediction"] = (len(out) - out["Rank"] + 1).astype(float)
     return out[columns]
+
+
+def mmr_recommendations_grid(predictions, genre_vectors, lambda_values=LAMBDA_VALUES, k=10):
+    """Return ranked predictions for a lambda grid, caching all shared work.
+
+    Cosine similarity depends only on genre patterns, so compute their compact
+    similarity table once. Each user's candidates are prepared once, and greedy
+    selection is vectorized across lambdas. Updating the maximum similarity with
+    the latest selection is equivalent to comparing against all selected items.
+    Candidate order and argmax retain the scalar implementation's tie behaviour.
+    """
+    values = np.asarray(lambda_values, dtype=float)
+    if (values.ndim != 1 or not len(values) or not np.isfinite(values).all()
+            or (values < 0).any() or (values > 1).any()
+            or len(np.unique(values)) != len(values)):
+        raise ValueError("lambda_values must be unique finite values between 0 and 1")
+    if not isinstance(k, (int, np.integer)) or k <= 0:
+        raise ValueError("k must be a positive integer")
+    required = {"UserID", "MovieID", "Prediction"}
+    if not required.issubset(predictions.columns):
+        raise ValueError(f"predictions is missing required columns: {sorted(required.difference(predictions.columns))}")
+    if not genre_vectors.index.is_unique:
+        raise ValueError("genre_vectors index (MovieID) must be unique")
+    columns = ["UserID", "MovieID", "Prediction"]
+    pieces = [[] for _ in values]
+    if not predictions.empty and not genre_vectors.empty:
+        unique, codes = np.unique(genre_vectors.to_numpy(dtype=float), axis=0, return_inverse=True)
+        similarity = cosine_similarity(unique)
+        row_index = np.arange(len(values))
+        weights = values[:, None]
+        for user_id, group in predictions.groupby("UserID", sort=True):
+            work = _prepare_candidates(group, genre_vectors)
+            if work.empty:
+                continue
+            movie_ids = work["MovieID"].to_numpy()
+            types = codes[genre_vectors.index.get_indexer(movie_ids)]
+            relevance = work["Relevance"].to_numpy()[None, :]
+            count = min(k, len(work))
+            selected = np.zeros((len(values), count), dtype=int)
+            available = np.ones((len(values), len(work)), dtype=bool)
+            available[:, 0] = False
+            maximum = np.broadcast_to(similarity[types, types[0]], available.shape).copy()
+            for rank in range(1, count):
+                scores = weights * relevance - (1.0 - weights) * maximum
+                scores[~available] = -np.inf
+                chosen = np.argmax(scores, axis=1)
+                selected[:, rank] = chosen
+                available[row_index, chosen] = False
+                maximum = np.maximum(maximum, similarity[types[chosen, None], types[None, :]])
+            rank_scores = np.arange(count, 0, -1, dtype=float)
+            for i, positions in enumerate(selected):
+                pieces[i].append(pd.DataFrame({
+                    "UserID": user_id, "MovieID": movie_ids[positions], "Prediction": rank_scores,
+                }))
+    return {float(value): pd.concat(part, ignore_index=True) if part else pd.DataFrame(columns=columns)
+            for value, part in zip(values, pieces)}
 
 
 def mmr_recommendations(predictions, genre_vectors, k=10, lambda_=0.5):

@@ -13,7 +13,7 @@ from src import content_based
 from src import content_based
 from src import mmr
 
-from src.evaluation import evaluate_ranking
+from src.evaluation import BeyondAccuracyEvaluator, evaluate_ranking
 from surprise import Dataset, Reader
 
 
@@ -114,10 +114,8 @@ def select_mmr_configuration(results_dir):
 
     results = pd.read_csv(path)
 
-    # Expected Lambda values from 0.0 to 1.0
-    expected_lambdas = {
-        round(value, 1) for value in np.arange(0.0, 1.01, 0.1)
-    }
+    # Use the same 0.01 grid as validation, including both endpoints.
+    expected_lambdas = set(mmr.LAMBDA_VALUES)
 
     required = {"Lambda", "NDCG@10", "Base popularity variant"}
 
@@ -125,7 +123,7 @@ def select_mmr_configuration(results_dir):
         raise ValueError(f"Invalid MMR validation CSV: {path}")
 
     actual_lambdas = set(
-        results["Lambda"].astype(float).round(1)
+        results["Lambda"].astype(float)
     )
 
     if (
@@ -269,6 +267,11 @@ def run_final_evaluation(train, validation, test, movies, results_dir, refresh_c
     history_counts = history.groupby("UserID")["MovieID"].nunique()
     eligible = history_counts[history_counts >= config["minimum_history"]].index
     target_users = test.loc[test["UserID"].isin(eligible), "UserID"].unique()
+    beyond_accuracy = BeyondAccuracyEvaluator(
+        test, history, target_users, movies["MovieID"], mmr.build_genre_vectors(movies),
+        cutoff=config["cutoff"], relevance_threshold=config["relevance_threshold"],
+    )
+    beyond_rows = []
     print(f"Final evaluation: refit on {len(history):,} ratings; {len(target_users)} target users", flush=True)
     print(f"Frozen item-kNN: {config['knn']}; user-kNN: {config['user_based_knn']}", flush=True)
     print(f"Frozen MF: {config['mf']}; Content-Based: {config['content_based']}", flush=True)
@@ -321,6 +324,12 @@ def run_final_evaluation(train, validation, test, movies, results_dir, refresh_c
             predictions, test, history, target_users, movies["MovieID"],
             cutoff=config["cutoff"], relevance_threshold=config["relevance_threshold"],
         )
+        if variant["name"] == config["mmr"]["base_popularity_variant"]:
+            beyond_rows.append({
+                "Model": "Most Popular", "Lambda": 1.0,
+                "Base popularity variant": variant["name"],
+                **metrics, **beyond_accuracy.evaluate(predictions),
+            })
         rows.append({
             "Model": "Most popular", "Variant / settings": variant["name"],
             "Similarity": "", "k": "", **metrics, "Seed": 0,
@@ -507,6 +516,11 @@ def run_final_evaluation(train, validation, test, movies, results_dir, refresh_c
     )
 
     # Add MMR to the final results table
+    beyond_rows.append({
+        "Model": "MMR", "Lambda": mmr_settings["lambda"],
+        "Base popularity variant": base_variant["name"],
+        **mmr_metrics, **beyond_accuracy.evaluate(mmr_predictions),
+    })
     rows.append({
         "Model": "MMR",
         "Variant / settings": (
@@ -535,6 +549,8 @@ def run_final_evaluation(train, validation, test, movies, results_dir, refresh_c
     results = pd.DataFrame(rows)
     # Write only after all final evaluations finish; preserve validation CSVs.
     results.to_csv("results.csv", index=False)
+    # Keep extra Track A fields separate from the mandatory results.csv schema.
+    pd.DataFrame(beyond_rows).to_csv(results_dir / "mmr_test_beyond_accuracy.csv", index=False)
     print("\nFinal test results:")
     print(results[["Model", "Variant / settings", "Similarity", "k", "Precision@10",
                    "Recall@10", "NDCG@10", "Catalogue coverage"]].to_string(index=False))

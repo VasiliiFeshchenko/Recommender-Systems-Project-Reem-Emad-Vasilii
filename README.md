@@ -93,7 +93,124 @@ python run_all.py --data-dir data/ml-1m --test-only
 
 These optional stage flags are mutually exclusive.
 
+To refresh every frozen choice from the saved validation CSVs before final
+evaluation (including the MMR lambda), use:
+
+```bash
+python run_all.py --data-dir data/ml-1m --test-only --refresh-config
+```
+
+The full command without stage flags already refreshes all choices automatically.
+`--test-only` without `--refresh-config` deliberately reuses the existing frozen
+configuration. Both test-only commands also run the Part 3 MMR paired analysis
+after saving the final test results.
+
 To test the operation of our code wee recommend running --test-only on outputs/frozen_test_config.json data that is already computed by us and uploaded on github. The reason for this is simple -- the validation stage can take 10-20 minutes to run. 
+
+## Part 3 accuracy-diversity frontier
+
+The complete run (and `--validation-only`) also evaluates Most Popular + MMR
+at 101 lambda values from 0.00 to 1.00 (step 0.01) and plots validation NDCG@10 against
+intra-list diversity@10. To regenerate only this experiment and its figures:
+
+```bash
+python -m src.mmr_frontier --data-dir data/ml-1m
+```
+
+This command re-selects the popularity base on validation using the existing
+nine-variant search, then runs MMR with the same chronological split, full unseen
+catalogue, and evaluation cohort as the main pipeline. It does not evaluate the
+test set or update the frozen test configuration.
+
+Intra-list diversity@10 is the mean of `1 - cosine_similarity` over all unordered
+pairs of genre vectors in each user's top-10 list, averaged equally across users.
+Like accuracy and coverage, it includes only target users with at least one
+relevant unseen validation movie (rating >=4 and training history >=5).
+Lists shorter than two movies receive diversity zero. Missing genre vectors have
+cosine similarity zero, matching the MMR convention. Higher diversity values mean
+less genre overlap within a list; this metric does not measure calibration or Gini.
+
+The same sweep also reports:
+
+- **Exposure Gini@10:** Gini over unweighted top-10 recommendation counts across
+  the full catalogue, including movies with zero recommendations. This follows
+  Lecture 5.1's recommendation-frequency definition. Equal exposure gives 0;
+  exposure concentrated on one of n movies gives `(n-1)/n`. No position discount
+  or finite-catalogue rescaling is applied. Lower values mean less concentrated
+  exposure; zero total exposure is undefined (NaN).
+- **Calibration error@10 (JSD):** mean base-2 Jensen-Shannon divergence between
+  each user's liked-history genre distribution and their top-10 genre
+  distribution. History uses distinct movies rated >=4 in training only; final
+  test evaluation uses training plus validation history. Each movie contributes
+  one unit divided equally among its genres, so multi-genre movies are not
+  overweighted. Distributions are normalized; zero terms contribute zero without
+  smoothing. Identical distributions give 0 and disjoint distributions give 1.
+  Lower is better. This measures genre preference calibration, not rating-score
+  probability calibration.
+
+All metrics use the accuracy evaluation cohort. Calibration alone omits users
+without liked history with genre metadata or without genre-bearing
+recommendations; `Evaluated users` and `Calibration users` record the denominators.
+Zero genre vectors contribute no genre mass to calibration. Empty recommendation
+lists contribute zero ILD and exposure, and have undefined calibration.
+
+Outputs:
+
+- `outputs/mmr_validation_results.csv`: ranking metrics, ILD, exposure Gini,
+  calibration error, and evaluation user counts at every lambda.
+- `outputs/figures/mmr_accuracy_diversity_frontier.png`: labelled sweep and Pareto frontier.
+- `outputs/figures/mmr_accuracy_diversity_frontier.svg`: vector version of the same figure.
+- `outputs/figures/mmr_beyond_accuracy_metrics.png` and `.svg`: all four Track A
+  metrics plotted against lambda.
+- `outputs/mmr_test_beyond_accuracy.csv`: produced by the complete pipeline or
+  `--test-only`, comparing the frozen MMR choice with its Most Popular base on
+  test. The mandatory `results.csv` columns are preserved.
+
+The figure identifies the unmodified popularity baseline (lambda=1) and the
+highest-validation-NDCG configuration. Both accuracy and diversity are maximized
+when identifying Pareto points. Lambda selection remains based on validation
+NDCG@10, with larger lambda preferred on ties.
+
+The sweep caches cosine similarities between distinct genre patterns, prepares
+each user's candidates once, and evaluates lambda values together. This avoids
+repeating the full recommendation calculation 101 times. The figure colours all
+101 points by lambda and labels deciles plus the best validation configuration.
+The shared grid is defined in `src/mmr.py` and checked by final model selection.
+The standalone command leaves the existing frozen test choice and final test
+results as they were; a complete pipeline run selects and freezes the new winner.
+
+### Final MMR operating point and statistical comparison
+
+The final operating point is selected by validation NDCG@10, preferring larger
+lambda on ties. The saved 101-point validation sweep currently selects lambda
+0.93. This value is data-selected rather than hard-coded: a complete run or
+`--test-only --refresh-config` re-selects all settings from validation and writes
+`outputs/frozen_test_config.json` before evaluating the test set.
+
+The full pipeline also runs a separate Part 3 comparison of the frozen MMR
+configuration against its exact Most Popular base. It uses paired per-user
+NDCG@10 differences on the test set, a 95% percentile bootstrap confidence
+interval (10,000 paired user resamples), and a two-sided Monte Carlo sign-flip
+test (20,000 permutations). The random seed is 42. The comparison is for the
+single frozen operating point; it does not select lambda using test scores.
+Intervals describe variation across evaluated users, conditional on the frozen
+models and split.
+
+To rerun only this analysis after final evaluation:
+
+```bash
+python -m src.mmr_statistical_analysis --data-dir data/ml-1m
+```
+
+The analysis reads the existing frozen configuration and checks that recomputed
+means match its corresponding `results.csv` rows before writing:
+
+- `outputs/mmr_statistical_per_user_ndcg.csv`: paired user scores and MMR-minus-base differences.
+- `outputs/mmr_statistical_paired_comparison.csv`: means, mean difference, 95% CI, p-value, lambda, base settings, seed and resampling counts.
+
+It leaves frozen settings, model results, and the existing Part 2 statistical
+comparison unchanged. The standalone analysis requires matching final test
+results; it does not refresh settings on its own.
 
 ## Saved results
 
