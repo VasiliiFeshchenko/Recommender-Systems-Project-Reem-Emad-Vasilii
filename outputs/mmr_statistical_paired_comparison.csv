@@ -1,0 +1,2 @@
+Comparison,Lambda,Base popularity variant,User_count,MMR_mean_NDCG@10,Popular_mean_NDCG@10,Mean_difference_MMR_minus_Popular,Bootstrap_95pct_CI_low,Bootstrap_95pct_CI_high,Two_sided_paired_sign_flip_p,Permutation_count,Bootstrap_count,Random_seed
+Frozen MMR minus its frozen Most Popular base,0.93,All training history; count ratings>=4,1114,0.2278212046966798,0.22643657921795896,0.0013846254787208204,0.00016187471085649718,0.0025986323883598126,0.026498675066246688,20000,10000,42
