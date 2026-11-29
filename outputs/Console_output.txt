@@ -1,0 +1,998 @@
+C:\Users\Vasilii\Documents\Recommender-Systems-Project-Reem-Emad-Vasilii>python run_all.py --data-dir data/ml-1m
+
+Train: 700,146 ratings
+Date range: 2000-04-25 23:05:32+00:00 to 2000-11-22 03:06:26+00:00
+
+Validation: 100,021 ratings
+Date range: 2000-11-22 03:06:26+00:00 to 2000-12-02 14:52:18+00:00
+
+Test: 200,042 ratings
+Date range: 2000-12-02 14:52:18+00:00 to 2003-02-28 17:49:50+00:00
+Data quality checks: {'missing_values': 0, 'duplicate_ratings': 0, 'unknown_users': 0, 'unknown_movies': 0}
+
+Ratings per user:
+count    6040.000000
+mean      165.597517
+std       192.747029
+min        20.000000
+25%        44.000000
+50%        96.000000
+75%       208.000000
+max      2314.000000
+dtype: float64
+
+Ratings per movie:
+count    3706.000000
+mean      269.889099
+std       384.047838
+min         1.000000
+25%        33.000000
+50%       123.500000
+75%       350.000000
+max      3428.000000
+dtype: float64
+C:\Users\Vasilii\Documents\Recommender-Systems-Project-Reem-Emad-Vasilii\src\eda.py:47: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  .groupby(dates.dt.to_period("M"))
+Busiest month: November 2000
+Ratings in busiest month: 290793
+First rating: 2000-04-25 23:05:32+00:00
+Last rating: 2003-02-28 17:49:50+00:00
+Ratings from 2000: 90.46%
+Dataset overview: {'users': 6040, 'total_movies': 3883, 'rated_movies': 3706, 'interactions': 1000209, 'density': 4.468362562231285}
+Top 10% users: 38.09%
+Top 10% movies: 44.45%
+EDA figures saved successfully.
+
+Computing Cosine similarities...
+
+Evaluating Cosine, k=1 on validation...
+Precision@10: 0.007105 | Recall@10: 0.003323 | NDCG@10: 0.006205 | Catalogue coverage: 0.115375
+
+Evaluating Cosine, k=2 on validation...
+Precision@10: 0.011316 | Recall@10: 0.007870 | NDCG@10: 0.009551 | Catalogue coverage: 0.103271
+
+Evaluating Cosine, k=3 on validation...
+Precision@10: 0.009737 | Recall@10: 0.004822 | NDCG@10: 0.008193 | Catalogue coverage: 0.087819
+
+Evaluating Cosine, k=5 on validation...
+Precision@10: 0.005789 | Recall@10: 0.003768 | NDCG@10: 0.004964 | Catalogue coverage: 0.065413
+
+Evaluating Cosine, k=7 on validation...
+Precision@10: 0.007105 | Recall@10: 0.003359 | NDCG@10: 0.005481 | Catalogue coverage: 0.054082
+
+Evaluating Cosine, k=9 on validation...
+Precision@10: 0.005526 | Recall@10: 0.002883 | NDCG@10: 0.004346 | Catalogue coverage: 0.045841
+
+Evaluating Cosine, k=15 on validation...
+Precision@10: 0.004211 | Recall@10: 0.002366 | NDCG@10: 0.003825 | Catalogue coverage: 0.036055
+
+Evaluating Cosine, k=25 on validation...
+Precision@10: 0.001579 | Recall@10: 0.000303 | NDCG@10: 0.001409 | Catalogue coverage: 0.027041
+
+Evaluating Cosine, k=35 on validation...
+Precision@10: 0.000263 | Recall@10: 0.000101 | NDCG@10: 0.000365 | Catalogue coverage: 0.023435
+
+Evaluating Cosine, k=50 on validation...
+Precision@10: 0.000263 | Recall@10: 0.000101 | NDCG@10: 0.000224 | Catalogue coverage: 0.020345
+
+Computing Pearson similarities...
+
+Evaluating Pearson, k=1 on validation...
+Precision@10: 0.032368 | Recall@10: 0.010918 | NDCG@10: 0.036117 | Catalogue coverage: 0.162761
+
+Evaluating Pearson, k=2 on validation...
+Precision@10: 0.030000 | Recall@10: 0.010538 | NDCG@10: 0.031528 | Catalogue coverage: 0.167654
+
+Evaluating Pearson, k=3 on validation...
+Precision@10: 0.024211 | Recall@10: 0.007982 | NDCG@10: 0.024707 | Catalogue coverage: 0.153490
+
+Evaluating Pearson, k=5 on validation...
+Precision@10: 0.019474 | Recall@10: 0.008472 | NDCG@10: 0.021591 | Catalogue coverage: 0.121555
+
+Evaluating Pearson, k=7 on validation...
+Precision@10: 0.011053 | Recall@10: 0.004683 | NDCG@10: 0.011803 | Catalogue coverage: 0.104301
+
+Evaluating Pearson, k=9 on validation...
+Precision@10: 0.009737 | Recall@10: 0.004229 | NDCG@10: 0.010180 | Catalogue coverage: 0.093227
+
+Evaluating Pearson, k=15 on validation...
+Precision@10: 0.005000 | Recall@10: 0.001981 | NDCG@10: 0.004813 | Catalogue coverage: 0.080093
+
+Evaluating Pearson, k=25 on validation...
+Precision@10: 0.003947 | Recall@10: 0.003584 | NDCG@10: 0.004239 | Catalogue coverage: 0.063611
+
+Evaluating Pearson, k=35 on validation...
+Precision@10: 0.002368 | Recall@10: 0.000640 | NDCG@10: 0.001839 | Catalogue coverage: 0.061035
+
+Evaluating Pearson, k=50 on validation...
+Precision@10: 0.002632 | Recall@10: 0.000748 | NDCG@10: 0.002189 | Catalogue coverage: 0.057687
+
+Computing Jaccard similarities...
+
+Evaluating Jaccard, k=1 on validation...
+Precision@10: 0.008158 | Recall@10: 0.004213 | NDCG@10: 0.007545 | Catalogue coverage: 0.126449
+
+Evaluating Jaccard, k=2 on validation...
+Precision@10: 0.012105 | Recall@10: 0.004494 | NDCG@10: 0.010361 | Catalogue coverage: 0.124388
+
+Evaluating Jaccard, k=3 on validation...
+Precision@10: 0.010263 | Recall@10: 0.004628 | NDCG@10: 0.008510 | Catalogue coverage: 0.099408
+
+Evaluating Jaccard, k=5 on validation...
+Precision@10: 0.009211 | Recall@10: 0.004380 | NDCG@10: 0.007653 | Catalogue coverage: 0.077260
+
+Evaluating Jaccard, k=7 on validation...
+Precision@10: 0.008158 | Recall@10: 0.004319 | NDCG@10: 0.006959 | Catalogue coverage: 0.063096
+
+Evaluating Jaccard, k=9 on validation...
+Precision@10: 0.005789 | Recall@10: 0.003331 | NDCG@10: 0.005291 | Catalogue coverage: 0.053824
+
+Evaluating Jaccard, k=15 on validation...
+Precision@10: 0.003684 | Recall@10: 0.001676 | NDCG@10: 0.003487 | Catalogue coverage: 0.039660
+
+Evaluating Jaccard, k=25 on validation...
+Precision@10: 0.001316 | Recall@10: 0.000341 | NDCG@10: 0.001517 | Catalogue coverage: 0.031934
+
+Evaluating Jaccard, k=35 on validation...
+Precision@10: 0.001053 | Recall@10: 0.000256 | NDCG@10: 0.001196 | Catalogue coverage: 0.029359
+
+Evaluating Jaccard, k=50 on validation...
+Precision@10: 0.000789 | Recall@10: 0.000233 | NDCG@10: 0.000936 | Catalogue coverage: 0.026526
+
+Validation comparison:
+Similarity  k  Precision@10  Recall@10  NDCG@10  Catalogue coverage
+    Cosine  1      0.007105   0.003323 0.006205            0.115375
+    Cosine  2      0.011316   0.007870 0.009551            0.103271
+    Cosine  3      0.009737   0.004822 0.008193            0.087819
+    Cosine  5      0.005789   0.003768 0.004964            0.065413
+    Cosine  7      0.007105   0.003359 0.005481            0.054082
+    Cosine  9      0.005526   0.002883 0.004346            0.045841
+    Cosine 15      0.004211   0.002366 0.003825            0.036055
+    Cosine 25      0.001579   0.000303 0.001409            0.027041
+    Cosine 35      0.000263   0.000101 0.000365            0.023435
+    Cosine 50      0.000263   0.000101 0.000224            0.020345
+   Pearson  1      0.032368   0.010918 0.036117            0.162761
+   Pearson  2      0.030000   0.010538 0.031528            0.167654
+   Pearson  3      0.024211   0.007982 0.024707            0.153490
+   Pearson  5      0.019474   0.008472 0.021591            0.121555
+   Pearson  7      0.011053   0.004683 0.011803            0.104301
+   Pearson  9      0.009737   0.004229 0.010180            0.093227
+   Pearson 15      0.005000   0.001981 0.004813            0.080093
+   Pearson 25      0.003947   0.003584 0.004239            0.063611
+   Pearson 35      0.002368   0.000640 0.001839            0.061035
+   Pearson 50      0.002632   0.000748 0.002189            0.057687
+   Jaccard  1      0.008158   0.004213 0.007545            0.126449
+   Jaccard  2      0.012105   0.004494 0.010361            0.124388
+   Jaccard  3      0.010263   0.004628 0.008510            0.099408
+   Jaccard  5      0.009211   0.004380 0.007653            0.077260
+   Jaccard  7      0.008158   0.004319 0.006959            0.063096
+   Jaccard  9      0.005789   0.003331 0.005291            0.053824
+   Jaccard 15      0.003684   0.001676 0.003487            0.039660
+   Jaccard 25      0.001316   0.000341 0.001517            0.031934
+   Jaccard 35      0.001053   0.000256 0.001196            0.029359
+   Jaccard 50      0.000789   0.000233 0.000936            0.026526
+
+Best configuration by validation NDCG@10: Pearson, k=1
+Results saved to outputs/knn_validation_results.csv. Test set remains untouched.
+
+Evaluating popularity: All training history, counted ratings>=3...
+Precision@10: 0.150789 | Recall@10: 0.057541 | NDCG@10: 0.172025 | Catalogue coverage: 0.027814
+
+Evaluating popularity: All training history, counted ratings>=4...
+Precision@10: 0.150789 | Recall@10: 0.060287 | NDCG@10: 0.172592 | Catalogue coverage: 0.026011
+
+Evaluating popularity: All training history, counted ratings>=5...
+Precision@10: 0.144737 | Recall@10: 0.059647 | NDCG@10: 0.166634 | Catalogue coverage: 0.024723
+
+Evaluating popularity: Last 90 days, counted ratings>=3...
+Precision@10: 0.146053 | Recall@10: 0.057952 | NDCG@10: 0.169823 | Catalogue coverage: 0.024981
+
+Evaluating popularity: Last 90 days, counted ratings>=4...
+Precision@10: 0.149737 | Recall@10: 0.060075 | NDCG@10: 0.171496 | Catalogue coverage: 0.024723
+
+Evaluating popularity: Last 90 days, counted ratings>=5...
+Precision@10: 0.146316 | Recall@10: 0.053982 | NDCG@10: 0.168085 | Catalogue coverage: 0.023951
+
+Evaluating popularity: Last 30 days, counted ratings>=3...
+Precision@10: 0.143684 | Recall@10: 0.052928 | NDCG@10: 0.167117 | Catalogue coverage: 0.024466
+
+Evaluating popularity: Last 30 days, counted ratings>=4...
+Precision@10: 0.147368 | Recall@10: 0.058835 | NDCG@10: 0.170264 | Catalogue coverage: 0.024723
+
+Evaluating popularity: Last 30 days, counted ratings>=5...
+Precision@10: 0.149211 | Recall@10: 0.055267 | NDCG@10: 0.169033 | Catalogue coverage: 0.023693
+
+Popularity validation comparison:
+                    Variant / settings  Precision@10  Recall@10  NDCG@10  Catalogue coverage
+All training history; count ratings>=3      0.150789   0.057541 0.172025            0.027814
+All training history; count ratings>=4      0.150789   0.060287 0.172592            0.026011
+All training history; count ratings>=5      0.144737   0.059647 0.166634            0.024723
+        Last 90 days; count ratings>=3      0.146053   0.057952 0.169823            0.024981
+        Last 90 days; count ratings>=4      0.149737   0.060075 0.171496            0.024723
+        Last 90 days; count ratings>=5      0.146316   0.053982 0.168085            0.023951
+        Last 30 days; count ratings>=3      0.143684   0.052928 0.167117            0.024466
+        Last 30 days; count ratings>=4      0.147368   0.058835 0.170264            0.024723
+        Last 30 days; count ratings>=5      0.149211   0.055267 0.169033            0.023693
+
+Best popularity variant by validation NDCG@10: All training history; count ratings>=4
+Results saved to outputs/popularity_validation_results.csv. Test set remains untouched.
+Generating 101 MMR variants using cached genre similarities...
+Recommendations generated in 27.3s.
+Evaluating MMR lambda=0.00...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970714052924902, 'Exposure Gini@10': 0.9901335104436342, 'Calibration error@10 (JSD)': 0.350602277978837, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.01...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970714052924902, 'Exposure Gini@10': 0.9901335104436342, 'Calibration error@10 (JSD)': 0.350602277978837, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.02...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970714052924902, 'Exposure Gini@10': 0.9901335104436342, 'Calibration error@10 (JSD)': 0.350602277978837, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.03...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970714052924902, 'Exposure Gini@10': 0.9901335104436342, 'Calibration error@10 (JSD)': 0.350602277978837, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.04...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970714052924902, 'Exposure Gini@10': 0.9901335104436342, 'Calibration error@10 (JSD)': 0.350602277978837, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.05...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04893123873293845, 'Intra-list diversity@10': 0.9970952154470324, 'Exposure Gini@10': 0.9901457093674181, 'Calibration error@10 (JSD)': 0.35060880184065535, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.06...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04867370589750193, 'Intra-list diversity@10': 0.9971071205243035, 'Exposure Gini@10': 0.9901683451482169, 'Calibration error@10 (JSD)': 0.35072376409505085, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.07...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04867370589750193, 'Intra-list diversity@10': 0.9971071205243035, 'Exposure Gini@10': 0.9901683451482169, 'Calibration error@10 (JSD)': 0.35072376409505085, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.08...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.04867370589750193, 'Intra-list diversity@10': 0.9971190256015745, 'Exposure Gini@10': 0.9901683451482169, 'Calibration error@10 (JSD)': 0.350575525952952, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.09...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.048416173062065415, 'Intra-list diversity@10': 0.9971612778206173, 'Exposure Gini@10': 0.990191252016211, 'Calibration error@10 (JSD)': 0.350538096133872, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.10...
+{'Precision@10': 0.0881578947368421, 'Recall@10': 0.03757644770111825, 'NDCG@10': 0.12229077403613936, 'Catalogue coverage': 0.048416173062065415, 'Intra-list diversity@10': 0.9971612778206173, 'Exposure Gini@10': 0.990191252016211, 'Calibration error@10 (JSD)': 0.350538096133872, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.11...
+{'Precision@10': 0.08842105263157896, 'Recall@10': 0.03764063255349309, 'NDCG@10': 0.12245819716297873, 'Catalogue coverage': 0.04815864022662889, 'Intra-list diversity@10': 0.997272910366973, 'Exposure Gini@10': 0.9902068395299348, 'Calibration error@10 (JSD)': 0.35024939730933957, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.12...
+{'Precision@10': 0.0886842105263158, 'Recall@10': 0.03766499902522799, 'NDCG@10': 0.12262562028981806, 'Catalogue coverage': 0.04764357455575586, 'Intra-list diversity@10': 0.9972754665193673, 'Exposure Gini@10': 0.9902441140192743, 'Calibration error@10 (JSD)': 0.3503183065082368, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.13...
+{'Precision@10': 0.0886842105263158, 'Recall@10': 0.03766499902522799, 'NDCG@10': 0.12262562028981806, 'Catalogue coverage': 0.04764357455575586, 'Intra-list diversity@10': 0.997288070329741, 'Exposure Gini@10': 0.9902472315220191, 'Calibration error@10 (JSD)': 0.3503829439027089, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.14...
+{'Precision@10': 0.08894736842105262, 'Recall@10': 0.03771982358663149, 'NDCG@10': 0.12279304341665741, 'Catalogue coverage': 0.04764357455575586, 'Intra-list diversity@10': 0.9972749273548058, 'Exposure Gini@10': 0.9902592949022053, 'Calibration error@10 (JSD)': 0.3504436134250164, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.15...
+{'Precision@10': 0.08894736842105262, 'Recall@10': 0.03771982358663149, 'NDCG@10': 0.12279304341665741, 'Catalogue coverage': 0.04738604172031934, 'Intra-list diversity@10': 0.9973200837944567, 'Exposure Gini@10': 0.9902794908982474, 'Calibration error@10 (JSD)': 0.350232915916649, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.16...
+{'Precision@10': 0.08894736842105262, 'Recall@10': 0.03771982358663149, 'NDCG@10': 0.12279304341665741, 'Catalogue coverage': 0.04738604172031934, 'Intra-list diversity@10': 0.9973200837944567, 'Exposure Gini@10': 0.9902794908982474, 'Calibration error@10 (JSD)': 0.350232915916649, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.17...
+{'Precision@10': 0.08894736842105262, 'Recall@10': 0.03771982358663149, 'NDCG@10': 0.12279304341665741, 'Catalogue coverage': 0.04712850888488282, 'Intra-list diversity@10': 0.9973425016977489, 'Exposure Gini@10': 0.9902873524269081, 'Calibration error@10 (JSD)': 0.35027688241670607, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.18...
+{'Precision@10': 0.08921052631578949, 'Recall@10': 0.03775796241195568, 'NDCG@10': 0.12296046654349677, 'Catalogue coverage': 0.0468709760494463, 'Intra-list diversity@10': 0.9973833932488416, 'Exposure Gini@10': 0.9903280155061875, 'Calibration error@10 (JSD)': 0.35008490072888115, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.19...
+{'Precision@10': 0.08921052631578949, 'Recall@10': 0.03775796241195568, 'NDCG@10': 0.12296046654349677, 'Catalogue coverage': 0.0468709760494463, 'Intra-list diversity@10': 0.9973833932488416, 'Exposure Gini@10': 0.9903280155061875, 'Calibration error@10 (JSD)': 0.35008490072888115, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.20...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.046613443214009787, 'Intra-list diversity@10': 0.9974145840326185, 'Exposure Gini@10': 0.9903326239885059, 'Calibration error@10 (JSD)': 0.3499614630132409, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.21...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.046613443214009787, 'Intra-list diversity@10': 0.9974390929202633, 'Exposure Gini@10': 0.9903411632351546, 'Calibration error@10 (JSD)': 0.34995457863875723, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.22...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9974542079907113, 'Exposure Gini@10': 0.9903631212979654, 'Calibration error@10 (JSD)': 0.35016376025265916, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.23...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9974655261263957, 'Exposure Gini@10': 0.9903631212979654, 'Calibration error@10 (JSD)': 0.35010091790003733, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.24...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9974253658884464, 'Exposure Gini@10': 0.9903555308565, 'Calibration error@10 (JSD)': 0.3500548114411331, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.25...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9974253658884464, 'Exposure Gini@10': 0.9903555308565, 'Calibration error@10 (JSD)': 0.3500548114411331, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.26...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.037790857148797784, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9974253658884464, 'Exposure Gini@10': 0.9903555308565, 'Calibration error@10 (JSD)': 0.3500548114411331, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.27...
+{'Precision@10': 0.08921052631578949, 'Recall@10': 0.03773104853635759, 'NDCG@10': 0.12296046654349677, 'Catalogue coverage': 0.046613443214009787, 'Intra-list diversity@10': 0.9974271955680494, 'Exposure Gini@10': 0.9903411632351546, 'Calibration error@10 (JSD)': 0.3499877234735099, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.28...
+{'Precision@10': 0.08947368421052632, 'Recall@10': 0.03778264812356089, 'NDCG@10': 0.1231278896703361, 'Catalogue coverage': 0.046613443214009787, 'Intra-list diversity@10': 0.9973921944967483, 'Exposure Gini@10': 0.9903145966900253, 'Calibration error@10 (JSD)': 0.3494317741871997, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.29...
+{'Precision@10': 0.08973684210526314, 'Recall@10': 0.0377950612318032, 'NDCG@10': 0.12330224288995292, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9973143431955096, 'Exposure Gini@10': 0.9903156810388062, 'Calibration error@10 (JSD)': 0.349418386255348, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.30...
+{'Precision@10': 0.08973684210526314, 'Recall@10': 0.0377950612318032, 'NDCG@10': 0.12330224288995292, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9971613558517675, 'Exposure Gini@10': 0.9903170364747821, 'Calibration error@10 (JSD)': 0.3489711923090116, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.31...
+{'Precision@10': 0.09000000000000001, 'Recall@10': 0.03790032438969793, 'NDCG@10': 0.12346966601679227, 'Catalogue coverage': 0.04635591037857327, 'Intra-list diversity@10': 0.9969025427440948, 'Exposure Gini@10': 0.990323813654662, 'Calibration error@10 (JSD)': 0.3486232652949308, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.32...
+{'Precision@10': 0.09000000000000001, 'Recall@10': 0.037869642754417066, 'NDCG@10': 0.12346966601679227, 'Catalogue coverage': 0.04609837754313675, 'Intra-list diversity@10': 0.9965880213886847, 'Exposure Gini@10': 0.9903007712430704, 'Calibration error@10 (JSD)': 0.34844675455877805, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.33...
+{'Precision@10': 0.09026315789473684, 'Recall@10': 0.03788205586265937, 'NDCG@10': 0.12363708914363163, 'Catalogue coverage': 0.04609837754313675, 'Intra-list diversity@10': 0.9961612580241264, 'Exposure Gini@10': 0.9902817951394066, 'Calibration error@10 (JSD)': 0.3483627509376205, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.34...
+{'Precision@10': 0.09078947368421053, 'Recall@10': 0.0381973368186726, 'NDCG@10': 0.12401588061277133, 'Catalogue coverage': 0.045583311872263714, 'Intra-list diversity@10': 0.9957876356390716, 'Exposure Gini@10': 0.9903185274543557, 'Calibration error@10 (JSD)': 0.3480200488157224, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.35...
+{'Precision@10': 0.09236842105263159, 'Recall@10': 0.03844240474356047, 'NDCG@10': 0.12504059774784623, 'Catalogue coverage': 0.04584084470770023, 'Intra-list diversity@10': 0.9933763267268918, 'Exposure Gini@10': 0.9902259511771961, 'Calibration error@10 (JSD)': 0.34191248942544616, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.36...
+{'Precision@10': 0.09315789473684212, 'Recall@10': 0.03898202929634292, 'NDCG@10': 0.12562785343072141, 'Catalogue coverage': 0.045583311872263714, 'Intra-list diversity@10': 0.9922823011994024, 'Exposure Gini@10': 0.9902565840302533, 'Calibration error@10 (JSD)': 0.34024080301827725, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.37...
+{'Precision@10': 0.0955263157894737, 'Recall@10': 0.04028415711918595, 'NDCG@10': 0.12734633958321764, 'Catalogue coverage': 0.0453257790368272, 'Intra-list diversity@10': 0.9874658992298609, 'Exposure Gini@10': 0.9902296108543313, 'Calibration error@10 (JSD)': 0.3307750897653526, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.38...
+{'Precision@10': 0.09631578947368422, 'Recall@10': 0.040225825062198094, 'NDCG@10': 0.12780796008437198, 'Catalogue coverage': 0.04481071336595416, 'Intra-list diversity@10': 0.9848178782289726, 'Exposure Gini@10': 0.9902137522534123, 'Calibration error@10 (JSD)': 0.3279971424465759, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.39...
+{'Precision@10': 0.09789473684210527, 'Recall@10': 0.04072133275215743, 'NDCG@10': 0.12889302506455946, 'Catalogue coverage': 0.044295647695081125, 'Intra-list diversity@10': 0.9832977195868852, 'Exposure Gini@10': 0.9901877278826735, 'Calibration error@10 (JSD)': 0.3269357801252655, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.40...
+{'Precision@10': 0.1, 'Recall@10': 0.04148623292525597, 'NDCG@10': 0.13039063513483737, 'Catalogue coverage': 0.0440381148596446, 'Intra-list diversity@10': 0.9804316908121021, 'Exposure Gini@10': 0.9902686474104395, 'Calibration error@10 (JSD)': 0.32401552781478693, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.41...
+{'Precision@10': 0.09973684210526315, 'Recall@10': 0.04119383526443725, 'NDCG@10': 0.13028837042222055, 'Catalogue coverage': 0.0440381148596446, 'Intra-list diversity@10': 0.9788854872077308, 'Exposure Gini@10': 0.9903078195101455, 'Calibration error@10 (JSD)': 0.32365355405691243, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.42...
+{'Precision@10': 0.10026315789473683, 'Recall@10': 0.04119200306026776, 'NDCG@10': 0.1307787358451316, 'Catalogue coverage': 0.043780582024208085, 'Intra-list diversity@10': 0.9762548986895665, 'Exposure Gini@10': 0.9902794908982474, 'Calibration error@10 (JSD)': 0.3214169068159112, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.43...
+{'Precision@10': 0.1018421052631579, 'Recall@10': 0.04164010939512511, 'NDCG@10': 0.1319094387741011, 'Catalogue coverage': 0.04300798351789853, 'Intra-list diversity@10': 0.9735953887578844, 'Exposure Gini@10': 0.9903867058839476, 'Calibration error@10 (JSD)': 0.3205686060862394, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.44...
+{'Precision@10': 0.10552631578947369, 'Recall@10': 0.04271709323985774, 'NDCG@10': 0.13454095288723117, 'Catalogue coverage': 0.04223538501158898, 'Intra-list diversity@10': 0.9689247526826702, 'Exposure Gini@10': 0.9904912099976958, 'Calibration error@10 (JSD)': 0.31725151810429336, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.45...
+{'Precision@10': 0.10631578947368422, 'Recall@10': 0.043005814021999586, 'NDCG@10': 0.13519836100420468, 'Catalogue coverage': 0.04172031934071594, 'Intra-list diversity@10': 0.9666433367088455, 'Exposure Gini@10': 0.9906134703227293, 'Calibration error@10 (JSD)': 0.3166853967378663, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.46...
+{'Precision@10': 0.11000000000000001, 'Recall@10': 0.045393528343582866, 'NDCG@10': 0.13819038016954152, 'Catalogue coverage': 0.03940252382178728, 'Intra-list diversity@10': 0.9622011724750026, 'Exposure Gini@10': 0.9908841508871329, 'Calibration error@10 (JSD)': 0.31527508150364075, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.47...
+{'Precision@10': 0.11052631578947368, 'Recall@10': 0.04824422217682818, 'NDCG@10': 0.1395088952494775, 'Catalogue coverage': 0.03888745815091424, 'Intra-list diversity@10': 0.9591649732996664, 'Exposure Gini@10': 0.9909318622334874, 'Calibration error@10 (JSD)': 0.31355711628315397, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.48...
+{'Precision@10': 0.11394736842105263, 'Recall@10': 0.049704179869016145, 'NDCG@10': 0.1420676355191256, 'Catalogue coverage': 0.038372392480041206, 'Intra-list diversity@10': 0.9514966221730053, 'Exposure Gini@10': 0.9910421947219323, 'Calibration error@10 (JSD)': 0.3101202576435608, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.49...
+{'Precision@10': 0.11473684210526316, 'Recall@10': 0.05035591442549182, 'NDCG@10': 0.14296264629222738, 'Catalogue coverage': 0.03811485964460469, 'Intra-list diversity@10': 0.9455864275008349, 'Exposure Gini@10': 0.9910595443024248, 'Calibration error@10 (JSD)': 0.3075242371912854, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.50...
+{'Precision@10': 0.11973684210526316, 'Recall@10': 0.05152291407008754, 'NDCG@10': 0.14688778739334013, 'Catalogue coverage': 0.037342261138295134, 'Intra-list diversity@10': 0.9322190381655959, 'Exposure Gini@10': 0.9910556135380946, 'Calibration error@10 (JSD)': 0.2951750689133568, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.51...
+{'Precision@10': 0.12078947368421052, 'Recall@10': 0.05197606062015607, 'NDCG@10': 0.14768957751983472, 'Catalogue coverage': 0.03708472830285862, 'Intra-list diversity@10': 0.928578141537208, 'Exposure Gini@10': 0.9911037315152419, 'Calibration error@10 (JSD)': 0.2923070764451388, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.52...
+{'Precision@10': 0.1244736842105263, 'Recall@10': 0.05323189203657864, 'NDCG@10': 0.15074024796143748, 'Catalogue coverage': 0.03708472830285862, 'Intra-list diversity@10': 0.9163681193128824, 'Exposure Gini@10': 0.9911462922048877, 'Calibration error@10 (JSD)': 0.284734821809647, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.53...
+{'Precision@10': 0.1257894736842105, 'Recall@10': 0.05328719017195465, 'NDCG@10': 0.15208485605820396, 'Catalogue coverage': 0.037342261138295134, 'Intra-list diversity@10': 0.9091612185610584, 'Exposure Gini@10': 0.9911603887390379, 'Calibration error@10 (JSD)': 0.2776211401213067, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.54...
+{'Precision@10': 0.12710526315789472, 'Recall@10': 0.05339522969967178, 'NDCG@10': 0.153709867833196, 'Catalogue coverage': 0.036827195467422094, 'Intra-list diversity@10': 0.900742298187363, 'Exposure Gini@10': 0.9911553736259268, 'Calibration error@10 (JSD)': 0.27428446650187344, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.55...
+{'Precision@10': 0.12921052631578947, 'Recall@10': 0.05425341374336512, 'NDCG@10': 0.15542343403184786, 'Catalogue coverage': 0.03631212979654906, 'Intra-list diversity@10': 0.8907179057915195, 'Exposure Gini@10': 0.9910867885655421, 'Calibration error@10 (JSD)': 0.2664673916960337, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.56...
+{'Precision@10': 0.1331578947368421, 'Recall@10': 0.05537715114825683, 'NDCG@10': 0.15836418121806353, 'Catalogue coverage': 0.03631212979654906, 'Intra-list diversity@10': 0.8696615790101505, 'Exposure Gini@10': 0.9911140328286593, 'Calibration error@10 (JSD)': 0.2581711437840519, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.57...
+{'Precision@10': 0.1344736842105263, 'Recall@10': 0.055106843021563774, 'NDCG@10': 0.1593516616080882, 'Catalogue coverage': 0.035539531290239505, 'Intra-list diversity@10': 0.8558695196244769, 'Exposure Gini@10': 0.9911724521192241, 'Calibration error@10 (JSD)': 0.259473614391472, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.58...
+{'Precision@10': 0.13421052631578947, 'Recall@10': 0.054576615442511536, 'NDCG@10': 0.1592822215293293, 'Catalogue coverage': 0.03502446561936647, 'Intra-list diversity@10': 0.846639286913707, 'Exposure Gini@10': 0.9912278894506418, 'Calibration error@10 (JSD)': 0.2542345814940595, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.59...
+{'Precision@10': 0.13894736842105262, 'Recall@10': 0.05525032900233578, 'NDCG@10': 0.16269347324688868, 'Catalogue coverage': 0.03373680144218388, 'Intra-list diversity@10': 0.8354690419508048, 'Exposure Gini@10': 0.9913479810781137, 'Calibration error@10 (JSD)': 0.24992360362148947, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.60...
+{'Precision@10': 0.14131578947368423, 'Recall@10': 0.0536106737795131, 'NDCG@10': 0.16391939782903522, 'Catalogue coverage': 0.03373680144218388, 'Intra-list diversity@10': 0.8257050985748094, 'Exposure Gini@10': 0.9913887797009908, 'Calibration error@10 (JSD)': 0.2478819110278718, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.61...
+{'Precision@10': 0.14263157894736841, 'Recall@10': 0.055715356238446916, 'NDCG@10': 0.1654824777217735, 'Catalogue coverage': 0.03296420293587433, 'Intra-list diversity@10': 0.8118697448415098, 'Exposure Gini@10': 0.9915903330306193, 'Calibration error@10 (JSD)': 0.2505177596441859, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.62...
+{'Precision@10': 0.1468421052631579, 'Recall@10': 0.05703248074948791, 'NDCG@10': 0.1683687842974558, 'Catalogue coverage': 0.03296420293587433, 'Intra-list diversity@10': 0.8026865169692357, 'Exposure Gini@10': 0.9917032408474186, 'Calibration error@10 (JSD)': 0.25049534121536526, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.63...
+{'Precision@10': 0.14605263157894738, 'Recall@10': 0.056567786823831456, 'NDCG@10': 0.16772620152768355, 'Catalogue coverage': 0.03296420293587433, 'Intra-list diversity@10': 0.7966808208023876, 'Exposure Gini@10': 0.9917578649172506, 'Calibration error@10 (JSD)': 0.24909655667164304, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.64...
+{'Precision@10': 0.14736842105263157, 'Recall@10': 0.05709422943442054, 'NDCG@10': 0.16869640117698737, 'Catalogue coverage': 0.03219160442956477, 'Intra-list diversity@10': 0.7896290904366028, 'Exposure Gini@10': 0.9918217059517194, 'Calibration error@10 (JSD)': 0.24825048268380592, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.65...
+{'Precision@10': 0.14815789473684213, 'Recall@10': 0.0557840788644464, 'NDCG@10': 0.16937645350918468, 'Catalogue coverage': 0.03244913726500129, 'Intra-list diversity@10': 0.7847966786576343, 'Exposure Gini@10': 0.9918551852203261, 'Calibration error@10 (JSD)': 0.24858409689242633, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.66...
+{'Precision@10': 0.14789473684210527, 'Recall@10': 0.055636882920642554, 'NDCG@10': 0.16936891050196523, 'Catalogue coverage': 0.03219160442956477, 'Intra-list diversity@10': 0.7792298584586804, 'Exposure Gini@10': 0.9919083183105846, 'Calibration error@10 (JSD)': 0.24752474807504876, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.67...
+{'Precision@10': 0.14868421052631578, 'Recall@10': 0.05589642393115482, 'NDCG@10': 0.1698935936381857, 'Catalogue coverage': 0.032706670100437804, 'Intra-list diversity@10': 0.7798969987914919, 'Exposure Gini@10': 0.9919737858682245, 'Calibration error@10 (JSD)': 0.24441088972919403, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.68...
+{'Precision@10': 0.14842105263157895, 'Recall@10': 0.05629034479231726, 'NDCG@10': 0.17021638197411854, 'Catalogue coverage': 0.03296420293587433, 'Intra-list diversity@10': 0.7755117061548915, 'Exposure Gini@10': 0.9919922197974979, 'Calibration error@10 (JSD)': 0.24496753713347996, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.69...
+{'Precision@10': 0.14868421052631578, 'Recall@10': 0.05690668217573683, 'NDCG@10': 0.17040556603435864, 'Catalogue coverage': 0.033221735771310844, 'Intra-list diversity@10': 0.7737190825567271, 'Exposure Gini@10': 0.9920480637597083, 'Calibration error@10 (JSD)': 0.2442942127429969, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.70...
+{'Precision@10': 0.14789473684210527, 'Recall@10': 0.057304153157104985, 'NDCG@10': 0.1701125564154799, 'Catalogue coverage': 0.03219160442956477, 'Intra-list diversity@10': 0.7652401220583782, 'Exposure Gini@10': 0.9921144801225315, 'Calibration error@10 (JSD)': 0.2467476471856403, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.71...
+{'Precision@10': 0.14736842105263157, 'Recall@10': 0.05697533900813366, 'NDCG@10': 0.16951367516511573, 'Catalogue coverage': 0.031161473087818695, 'Intra-list diversity@10': 0.7629383620528907, 'Exposure Gini@10': 0.9921487726527237, 'Calibration error@10 (JSD)': 0.24707557477474018, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.72...
+{'Precision@10': 0.14815789473684213, 'Recall@10': 0.05591265862402448, 'NDCG@10': 0.16980538341729184, 'Catalogue coverage': 0.031161473087818695, 'Intra-list diversity@10': 0.759408155516855, 'Exposure Gini@10': 0.9922052943329221, 'Calibration error@10 (JSD)': 0.24878729582808734, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.73...
+{'Precision@10': 0.1492105263157895, 'Recall@10': 0.05800535769770242, 'NDCG@10': 0.17086780749806005, 'Catalogue coverage': 0.03064640741694566, 'Intra-list diversity@10': 0.7554294622848099, 'Exposure Gini@10': 0.9922325385960394, 'Calibration error@10 (JSD)': 0.24870868223955292, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.74...
+{'Precision@10': 0.1481578947368421, 'Recall@10': 0.05783196133084543, 'NDCG@10': 0.17039594254499635, 'Catalogue coverage': 0.030388874581509143, 'Intra-list diversity@10': 0.753622555993119, 'Exposure Gini@10': 0.9922695419981837, 'Calibration error@10 (JSD)': 0.250039830913653, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.75...
+{'Precision@10': 0.14736842105263157, 'Recall@10': 0.05636514770617935, 'NDCG@10': 0.17010581817202627, 'Catalogue coverage': 0.029873808910636106, 'Intra-list diversity@10': 0.7543556764768085, 'Exposure Gini@10': 0.9923425999972891, 'Calibration error@10 (JSD)': 0.25421159704331586, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.76...
+{'Precision@10': 0.14789473684210527, 'Recall@10': 0.05646340952783934, 'NDCG@10': 0.17065190006843037, 'Catalogue coverage': 0.029616276075199587, 'Intra-list diversity@10': 0.7485793855121289, 'Exposure Gini@10': 0.9923626604497336, 'Calibration error@10 (JSD)': 0.25766936949907215, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.77...
+{'Precision@10': 0.14736842105263157, 'Recall@10': 0.05606145152037448, 'NDCG@10': 0.17088211816218654, 'Catalogue coverage': 0.02935874323976307, 'Intra-list diversity@10': 0.7426801056878966, 'Exposure Gini@10': 0.9923637447985144, 'Calibration error@10 (JSD)': 0.25735896461045055, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.78...
+{'Precision@10': 0.14789473684210527, 'Recall@10': 0.05872090804345558, 'NDCG@10': 0.17207088200566803, 'Catalogue coverage': 0.02910121040432655, 'Intra-list diversity@10': 0.7394791871717796, 'Exposure Gini@10': 0.992359814034184, 'Calibration error@10 (JSD)': 0.2582246655199145, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.79...
+{'Precision@10': 0.14684210526315788, 'Recall@10': 0.05887343433842881, 'NDCG@10': 0.17162301461528665, 'Catalogue coverage': 0.028843677568890034, 'Intra-list diversity@10': 0.7361616594629345, 'Exposure Gini@10': 0.9923957330875476, 'Calibration error@10 (JSD)': 0.2577170057680868, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.80...
+{'Precision@10': 0.14789473684210525, 'Recall@10': 0.05994292189662891, 'NDCG@10': 0.1725714082667196, 'Catalogue coverage': 0.028843677568890034, 'Intra-list diversity@10': 0.731302407513304, 'Exposure Gini@10': 0.9924138959296258, 'Calibration error@10 (JSD)': 0.257718776549025, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.81...
+{'Precision@10': 0.1481578947368421, 'Recall@10': 0.06009324096554404, 'NDCG@10': 0.1726085867230717, 'Catalogue coverage': 0.028586144733453514, 'Intra-list diversity@10': 0.7284318125634609, 'Exposure Gini@10': 0.9924297545305447, 'Calibration error@10 (JSD)': 0.25845157721210393, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.82...
+{'Precision@10': 0.14894736842105263, 'Recall@10': 0.060225978690849974, 'NDCG@10': 0.17282292506125713, 'Catalogue coverage': 0.027298480556270925, 'Intra-list diversity@10': 0.7213315124913929, 'Exposure Gini@10': 0.9924910202366591, 'Calibration error@10 (JSD)': 0.260264379941518, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.83...
+{'Precision@10': 0.14789473684210525, 'Recall@10': 0.060040814693901066, 'NDCG@10': 0.17283353565727907, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7185426586526806, 'Exposure Gini@10': 0.9925104029711157, 'Calibration error@10 (JSD)': 0.2614910534968759, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.84...
+{'Precision@10': 0.1489473684210526, 'Recall@10': 0.060739295653474204, 'NDCG@10': 0.17366348306408286, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7155128535120524, 'Exposure Gini@10': 0.9925177223253859, 'Calibration error@10 (JSD)': 0.26320270877906293, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.85...
+{'Precision@10': 0.14868421052631578, 'Recall@10': 0.06056385705698297, 'NDCG@10': 0.17358913516720792, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.71421876352886, 'Exposure Gini@10': 0.9925177223253859, 'Calibration error@10 (JSD)': 0.2639988533521278, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.86...
+{'Precision@10': 0.1492105263157895, 'Recall@10': 0.06076125198964348, 'NDCG@10': 0.1737904106590582, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7132608420389596, 'Exposure Gini@10': 0.9924995594833078, 'Calibration error@10 (JSD)': 0.26373967206881643, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.87...
+{'Precision@10': 0.14947368421052631, 'Recall@10': 0.060684382803519114, 'NDCG@10': 0.17385074931062758, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7095615033781995, 'Exposure Gini@10': 0.9924926467598303, 'Calibration error@10 (JSD)': 0.2666230241891605, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.88...
+{'Precision@10': 0.15026315789473685, 'Recall@10': 0.06084719183109475, 'NDCG@10': 0.17403508470199333, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7078239939781348, 'Exposure Gini@10': 0.9924935955650135, 'Calibration error@10 (JSD)': 0.2677638912662343, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.89...
+{'Precision@10': 0.15026315789473685, 'Recall@10': 0.06104817101020675, 'NDCG@10': 0.17420707099184196, 'Catalogue coverage': 0.02652588204996137, 'Intra-list diversity@10': 0.7037646489183585, 'Exposure Gini@10': 0.9925087764479444, 'Calibration error@10 (JSD)': 0.27378267043849375, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.90...
+{'Precision@10': 0.1513157894736842, 'Recall@10': 0.061476983895128755, 'NDCG@10': 0.17489172030611363, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.7012755443621295, 'Exposure Gini@10': 0.99251636688941, 'Calibration error@10 (JSD)': 0.2752957457524682, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.91...
+{'Precision@10': 0.15157894736842106, 'Recall@10': 0.06145470405059661, 'NDCG@10': 0.17476880413967236, 'Catalogue coverage': 0.02652588204996137, 'Intra-list diversity@10': 0.6988464656801148, 'Exposure Gini@10': 0.9925236862436803, 'Calibration error@10 (JSD)': 0.2766648578243551, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.92...
+{'Precision@10': 0.15210526315789472, 'Recall@10': 0.0615962360035719, 'NDCG@10': 0.17505555827459698, 'Catalogue coverage': 0.02652588204996137, 'Intra-list diversity@10': 0.6959124475369636, 'Exposure Gini@10': 0.9925326321211217, 'Calibration error@10 (JSD)': 0.2790065089131325, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.93...
+{'Precision@10': 0.15263157894736842, 'Recall@10': 0.06169893902810155, 'NDCG@10': 0.17543270927531307, 'Catalogue coverage': 0.02678341488539789, 'Intra-list diversity@10': 0.6933863204260575, 'Exposure Gini@10': 0.9925311411415482, 'Calibration error@10 (JSD)': 0.2806546830751187, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.94...
+{'Precision@10': 0.15210526315789472, 'Recall@10': 0.06151087424142403, 'NDCG@10': 0.17388404515858383, 'Catalogue coverage': 0.026268349214524853, 'Intra-list diversity@10': 0.6925061826250072, 'Exposure Gini@10': 0.9925417135421608, 'Calibration error@10 (JSD)': 0.2819747842222999, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.95...
+{'Precision@10': 0.1513157894736842, 'Recall@10': 0.0609113546519832, 'NDCG@10': 0.17349860355936103, 'Catalogue coverage': 0.026268349214524853, 'Intra-list diversity@10': 0.6895872384141682, 'Exposure Gini@10': 0.9925427978909416, 'Calibration error@10 (JSD)': 0.284300499569201, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.96...
+{'Precision@10': 0.15236842105263157, 'Recall@10': 0.06150917556316202, 'NDCG@10': 0.17408763108246988, 'Catalogue coverage': 0.026010816379088333, 'Intra-list diversity@10': 0.6866908895326512, 'Exposure Gini@10': 0.9925463220244791, 'Calibration error@10 (JSD)': 0.28700654926718544, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.97...
+{'Precision@10': 0.15210526315789472, 'Recall@10': 0.06107057907193395, 'NDCG@10': 0.17387276975721563, 'Catalogue coverage': 0.026010816379088333, 'Intra-list diversity@10': 0.6858472255395593, 'Exposure Gini@10': 0.9925467286552719, 'Calibration error@10 (JSD)': 0.2876296975640255, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.98...
+{'Precision@10': 0.15184210526315786, 'Recall@10': 0.06101575451053044, 'NDCG@10': 0.1737653780954867, 'Catalogue coverage': 0.026010816379088333, 'Intra-list diversity@10': 0.6845516134413786, 'Exposure Gini@10': 0.9925478130040527, 'Calibration error@10 (JSD)': 0.28903693125846397, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=0.99...
+{'Precision@10': 0.15078947368421053, 'Recall@10': 0.06053304289479462, 'NDCG@10': 0.17259272199620865, 'Catalogue coverage': 0.026010816379088333, 'Intra-list diversity@10': 0.683218492022111, 'Exposure Gini@10': 0.9925512015939927, 'Calibration error@10 (JSD)': 0.29028358033887786, 'Evaluated users': 380, 'Calibration users': 380}
+Evaluating MMR lambda=1.00...
+{'Precision@10': 0.15078947368421053, 'Recall@10': 0.060286870183098994, 'NDCG@10': 0.17259163996808874, 'Catalogue coverage': 0.026010816379088333, 'Intra-list diversity@10': 0.680038221404553, 'Exposure Gini@10': 0.9925427978909416, 'Calibration error@10 (JSD)': 0.29213064243255543, 'Evaluated users': 380, 'Calibration users': 380}
+Best validation configuration: lambda=0.93
+MMR sweep and plots completed in 68.3s.
+Saved MMR validation results and accuracy-diversity frontier. Test set untouched.
+
+MMR VALIDATION RESULTS
+Model  Lambda                Base popularity variant  Precision@10  Recall@10  NDCG@10  Catalogue coverage  Intra-list diversity@10  Exposure Gini@10  Calibration error@10 (JSD)  Evaluated users  Calibration users
+  MMR    0.00 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997071          0.990134                    0.350602              380                380
+  MMR    0.01 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997071          0.990134                    0.350602              380                380
+  MMR    0.02 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997071          0.990134                    0.350602              380                380
+  MMR    0.03 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997071          0.990134                    0.350602              380                380
+  MMR    0.04 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997071          0.990134                    0.350602              380                380
+  MMR    0.05 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048931                 0.997095          0.990146                    0.350609              380                380
+  MMR    0.06 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048674                 0.997107          0.990168                    0.350724              380                380
+  MMR    0.07 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048674                 0.997107          0.990168                    0.350724              380                380
+  MMR    0.08 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048674                 0.997119          0.990168                    0.350576              380                380
+  MMR    0.09 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048416                 0.997161          0.990191                    0.350538              380                380
+  MMR    0.10 All training history; count ratings>=4      0.088158   0.037576 0.122291            0.048416                 0.997161          0.990191                    0.350538              380                380
+  MMR    0.11 All training history; count ratings>=4      0.088421   0.037641 0.122458            0.048159                 0.997273          0.990207                    0.350249              380                380
+  MMR    0.12 All training history; count ratings>=4      0.088684   0.037665 0.122626            0.047644                 0.997275          0.990244                    0.350318              380                380
+  MMR    0.13 All training history; count ratings>=4      0.088684   0.037665 0.122626            0.047644                 0.997288          0.990247                    0.350383              380                380
+  MMR    0.14 All training history; count ratings>=4      0.088947   0.037720 0.122793            0.047644                 0.997275          0.990259                    0.350444              380                380
+  MMR    0.15 All training history; count ratings>=4      0.088947   0.037720 0.122793            0.047386                 0.997320          0.990279                    0.350233              380                380
+  MMR    0.16 All training history; count ratings>=4      0.088947   0.037720 0.122793            0.047386                 0.997320          0.990279                    0.350233              380                380
+  MMR    0.17 All training history; count ratings>=4      0.088947   0.037720 0.122793            0.047129                 0.997343          0.990287                    0.350277              380                380
+  MMR    0.18 All training history; count ratings>=4      0.089211   0.037758 0.122960            0.046871                 0.997383          0.990328                    0.350085              380                380
+  MMR    0.19 All training history; count ratings>=4      0.089211   0.037758 0.122960            0.046871                 0.997383          0.990328                    0.350085              380                380
+  MMR    0.20 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046613                 0.997415          0.990333                    0.349961              380                380
+  MMR    0.21 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046613                 0.997439          0.990341                    0.349955              380                380
+  MMR    0.22 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046356                 0.997454          0.990363                    0.350164              380                380
+  MMR    0.23 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046356                 0.997466          0.990363                    0.350101              380                380
+  MMR    0.24 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046356                 0.997425          0.990356                    0.350055              380                380
+  MMR    0.25 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046356                 0.997425          0.990356                    0.350055              380                380
+  MMR    0.26 All training history; count ratings>=4      0.089474   0.037791 0.123128            0.046356                 0.997425          0.990356                    0.350055              380                380
+  MMR    0.27 All training history; count ratings>=4      0.089211   0.037731 0.122960            0.046613                 0.997427          0.990341                    0.349988              380                380
+  MMR    0.28 All training history; count ratings>=4      0.089474   0.037783 0.123128            0.046613                 0.997392          0.990315                    0.349432              380                380
+  MMR    0.29 All training history; count ratings>=4      0.089737   0.037795 0.123302            0.046356                 0.997314          0.990316                    0.349418              380                380
+  MMR    0.30 All training history; count ratings>=4      0.089737   0.037795 0.123302            0.046356                 0.997161          0.990317                    0.348971              380                380
+  MMR    0.31 All training history; count ratings>=4      0.090000   0.037900 0.123470            0.046356                 0.996903          0.990324                    0.348623              380                380
+  MMR    0.32 All training history; count ratings>=4      0.090000   0.037870 0.123470            0.046098                 0.996588          0.990301                    0.348447              380                380
+  MMR    0.33 All training history; count ratings>=4      0.090263   0.037882 0.123637            0.046098                 0.996161          0.990282                    0.348363              380                380
+  MMR    0.34 All training history; count ratings>=4      0.090789   0.038197 0.124016            0.045583                 0.995788          0.990319                    0.348020              380                380
+  MMR    0.35 All training history; count ratings>=4      0.092368   0.038442 0.125041            0.045841                 0.993376          0.990226                    0.341912              380                380
+  MMR    0.36 All training history; count ratings>=4      0.093158   0.038982 0.125628            0.045583                 0.992282          0.990257                    0.340241              380                380
+  MMR    0.37 All training history; count ratings>=4      0.095526   0.040284 0.127346            0.045326                 0.987466          0.990230                    0.330775              380                380
+  MMR    0.38 All training history; count ratings>=4      0.096316   0.040226 0.127808            0.044811                 0.984818          0.990214                    0.327997              380                380
+  MMR    0.39 All training history; count ratings>=4      0.097895   0.040721 0.128893            0.044296                 0.983298          0.990188                    0.326936              380                380
+  MMR    0.40 All training history; count ratings>=4      0.100000   0.041486 0.130391            0.044038                 0.980432          0.990269                    0.324016              380                380
+  MMR    0.41 All training history; count ratings>=4      0.099737   0.041194 0.130288            0.044038                 0.978885          0.990308                    0.323654              380                380
+  MMR    0.42 All training history; count ratings>=4      0.100263   0.041192 0.130779            0.043781                 0.976255          0.990279                    0.321417              380                380
+  MMR    0.43 All training history; count ratings>=4      0.101842   0.041640 0.131909            0.043008                 0.973595          0.990387                    0.320569              380                380
+  MMR    0.44 All training history; count ratings>=4      0.105526   0.042717 0.134541            0.042235                 0.968925          0.990491                    0.317252              380                380
+  MMR    0.45 All training history; count ratings>=4      0.106316   0.043006 0.135198            0.041720                 0.966643          0.990613                    0.316685              380                380
+  MMR    0.46 All training history; count ratings>=4      0.110000   0.045394 0.138190            0.039403                 0.962201          0.990884                    0.315275              380                380
+  MMR    0.47 All training history; count ratings>=4      0.110526   0.048244 0.139509            0.038887                 0.959165          0.990932                    0.313557              380                380
+  MMR    0.48 All training history; count ratings>=4      0.113947   0.049704 0.142068            0.038372                 0.951497          0.991042                    0.310120              380                380
+  MMR    0.49 All training history; count ratings>=4      0.114737   0.050356 0.142963            0.038115                 0.945586          0.991060                    0.307524              380                380
+  MMR    0.50 All training history; count ratings>=4      0.119737   0.051523 0.146888            0.037342                 0.932219          0.991056                    0.295175              380                380
+  MMR    0.51 All training history; count ratings>=4      0.120789   0.051976 0.147690            0.037085                 0.928578          0.991104                    0.292307              380                380
+  MMR    0.52 All training history; count ratings>=4      0.124474   0.053232 0.150740            0.037085                 0.916368          0.991146                    0.284735              380                380
+  MMR    0.53 All training history; count ratings>=4      0.125789   0.053287 0.152085            0.037342                 0.909161          0.991160                    0.277621              380                380
+  MMR    0.54 All training history; count ratings>=4      0.127105   0.053395 0.153710            0.036827                 0.900742          0.991155                    0.274284              380                380
+  MMR    0.55 All training history; count ratings>=4      0.129211   0.054253 0.155423            0.036312                 0.890718          0.991087                    0.266467              380                380
+  MMR    0.56 All training history; count ratings>=4      0.133158   0.055377 0.158364            0.036312                 0.869662          0.991114                    0.258171              380                380
+  MMR    0.57 All training history; count ratings>=4      0.134474   0.055107 0.159352            0.035540                 0.855870          0.991172                    0.259474              380                380
+  MMR    0.58 All training history; count ratings>=4      0.134211   0.054577 0.159282            0.035024                 0.846639          0.991228                    0.254235              380                380
+  MMR    0.59 All training history; count ratings>=4      0.138947   0.055250 0.162693            0.033737                 0.835469          0.991348                    0.249924              380                380
+  MMR    0.60 All training history; count ratings>=4      0.141316   0.053611 0.163919            0.033737                 0.825705          0.991389                    0.247882              380                380
+  MMR    0.61 All training history; count ratings>=4      0.142632   0.055715 0.165482            0.032964                 0.811870          0.991590                    0.250518              380                380
+  MMR    0.62 All training history; count ratings>=4      0.146842   0.057032 0.168369            0.032964                 0.802687          0.991703                    0.250495              380                380
+  MMR    0.63 All training history; count ratings>=4      0.146053   0.056568 0.167726            0.032964                 0.796681          0.991758                    0.249097              380                380
+  MMR    0.64 All training history; count ratings>=4      0.147368   0.057094 0.168696            0.032192                 0.789629          0.991822                    0.248250              380                380
+  MMR    0.65 All training history; count ratings>=4      0.148158   0.055784 0.169376            0.032449                 0.784797          0.991855                    0.248584              380                380
+  MMR    0.66 All training history; count ratings>=4      0.147895   0.055637 0.169369            0.032192                 0.779230          0.991908                    0.247525              380                380
+  MMR    0.67 All training history; count ratings>=4      0.148684   0.055896 0.169894            0.032707                 0.779897          0.991974                    0.244411              380                380
+  MMR    0.68 All training history; count ratings>=4      0.148421   0.056290 0.170216            0.032964                 0.775512          0.991992                    0.244968              380                380
+  MMR    0.69 All training history; count ratings>=4      0.148684   0.056907 0.170406            0.033222                 0.773719          0.992048                    0.244294              380                380
+  MMR    0.70 All training history; count ratings>=4      0.147895   0.057304 0.170113            0.032192                 0.765240          0.992114                    0.246748              380                380
+  MMR    0.71 All training history; count ratings>=4      0.147368   0.056975 0.169514            0.031161                 0.762938          0.992149                    0.247076              380                380
+  MMR    0.72 All training history; count ratings>=4      0.148158   0.055913 0.169805            0.031161                 0.759408          0.992205                    0.248787              380                380
+  MMR    0.73 All training history; count ratings>=4      0.149211   0.058005 0.170868            0.030646                 0.755429          0.992233                    0.248709              380                380
+  MMR    0.74 All training history; count ratings>=4      0.148158   0.057832 0.170396            0.030389                 0.753623          0.992270                    0.250040              380                380
+  MMR    0.75 All training history; count ratings>=4      0.147368   0.056365 0.170106            0.029874                 0.754356          0.992343                    0.254212              380                380
+  MMR    0.76 All training history; count ratings>=4      0.147895   0.056463 0.170652            0.029616                 0.748579          0.992363                    0.257669              380                380
+  MMR    0.77 All training history; count ratings>=4      0.147368   0.056061 0.170882            0.029359                 0.742680          0.992364                    0.257359              380                380
+  MMR    0.78 All training history; count ratings>=4      0.147895   0.058721 0.172071            0.029101                 0.739479          0.992360                    0.258225              380                380
+  MMR    0.79 All training history; count ratings>=4      0.146842   0.058873 0.171623            0.028844                 0.736162          0.992396                    0.257717              380                380
+  MMR    0.80 All training history; count ratings>=4      0.147895   0.059943 0.172571            0.028844                 0.731302          0.992414                    0.257719              380                380
+  MMR    0.81 All training history; count ratings>=4      0.148158   0.060093 0.172609            0.028586                 0.728432          0.992430                    0.258452              380                380
+  MMR    0.82 All training history; count ratings>=4      0.148947   0.060226 0.172823            0.027298                 0.721332          0.992491                    0.260264              380                380
+  MMR    0.83 All training history; count ratings>=4      0.147895   0.060041 0.172834            0.026783                 0.718543          0.992510                    0.261491              380                380
+  MMR    0.84 All training history; count ratings>=4      0.148947   0.060739 0.173663            0.026783                 0.715513          0.992518                    0.263203              380                380
+  MMR    0.85 All training history; count ratings>=4      0.148684   0.060564 0.173589            0.026783                 0.714219          0.992518                    0.263999              380                380
+  MMR    0.86 All training history; count ratings>=4      0.149211   0.060761 0.173790            0.026783                 0.713261          0.992500                    0.263740              380                380
+  MMR    0.87 All training history; count ratings>=4      0.149474   0.060684 0.173851            0.026783                 0.709562          0.992493                    0.266623              380                380
+  MMR    0.88 All training history; count ratings>=4      0.150263   0.060847 0.174035            0.026783                 0.707824          0.992494                    0.267764              380                380
+  MMR    0.89 All training history; count ratings>=4      0.150263   0.061048 0.174207            0.026526                 0.703765          0.992509                    0.273783              380                380
+  MMR    0.90 All training history; count ratings>=4      0.151316   0.061477 0.174892            0.026783                 0.701276          0.992516                    0.275296              380                380
+  MMR    0.91 All training history; count ratings>=4      0.151579   0.061455 0.174769            0.026526                 0.698846          0.992524                    0.276665              380                380
+  MMR    0.92 All training history; count ratings>=4      0.152105   0.061596 0.175056            0.026526                 0.695912          0.992533                    0.279007              380                380
+  MMR    0.93 All training history; count ratings>=4      0.152632   0.061699 0.175433            0.026783                 0.693386          0.992531                    0.280655              380                380
+  MMR    0.94 All training history; count ratings>=4      0.152105   0.061511 0.173884            0.026268                 0.692506          0.992542                    0.281975              380                380
+  MMR    0.95 All training history; count ratings>=4      0.151316   0.060911 0.173499            0.026268                 0.689587          0.992543                    0.284300              380                380
+  MMR    0.96 All training history; count ratings>=4      0.152368   0.061509 0.174088            0.026011                 0.686691          0.992546                    0.287007              380                380
+  MMR    0.97 All training history; count ratings>=4      0.152105   0.061071 0.173873            0.026011                 0.685847          0.992547                    0.287630              380                380
+  MMR    0.98 All training history; count ratings>=4      0.151842   0.061016 0.173765            0.026011                 0.684552          0.992548                    0.289037              380                380
+  MMR    0.99 All training history; count ratings>=4      0.150789   0.060533 0.172593            0.026011                 0.683218          0.992551                    0.290284              380                380
+  MMR    1.00 All training history; count ratings>=4      0.150789   0.060287 0.172592            0.026011                 0.680038          0.992543                    0.292131              380                380
+
+Content-Based: centered, year_weight=0.0
+{'Precision@10': 0.017368421052631578, 'Recall@10': 0.0028907726528704307, 'NDCG@10': 0.018667480723932275, 'Catalogue coverage': 0.15838269379345868}
+
+Content-Based: centered, year_weight=0.5
+{'Precision@10': 0.018157894736842106, 'Recall@10': 0.00432324216417746, 'NDCG@10': 0.02058430619144381, 'Catalogue coverage': 0.22353850115889776}
+
+Content-Based: centered, year_weight=1.0
+{'Precision@10': 0.018947368421052633, 'Recall@10': 0.004339743857308747, 'NDCG@10': 0.02137174400315963, 'Catalogue coverage': 0.22585629667782642}
+
+Content-Based: centered, year_weight=2.0
+{'Precision@10': 0.01868421052631579, 'Recall@10': 0.003722297546447392, 'NDCG@10': 0.020932140913241762, 'Catalogue coverage': 0.23590007725985063}
+
+Content-Based: positive_only, year_weight=0.0
+{'Precision@10': 0.01657894736842105, 'Recall@10': 0.003004508404838108, 'NDCG@10': 0.017595336673528153, 'Catalogue coverage': 0.1233582281740922}
+
+Content-Based: positive_only, year_weight=0.5
+{'Precision@10': 0.017368421052631578, 'Recall@10': 0.004161242444529114, 'NDCG@10': 0.018994817080215245, 'Catalogue coverage': 0.15503476693278392}
+
+Content-Based: positive_only, year_weight=1.0
+{'Precision@10': 0.017894736842105265, 'Recall@10': 0.003434761297581557, 'NDCG@10': 0.018844545178125328, 'Catalogue coverage': 0.15554983260365696}
+
+Content-Based: positive_only, year_weight=2.0
+{'Precision@10': 0.016578947368421054, 'Recall@10': 0.003393990491698249, 'NDCG@10': 0.018269830847551218, 'Catalogue coverage': 0.16276075199587947}
+
+CONTENT-BASED VALIDATION RESULTS
+        Model   Weight mode  Year weight  Precision@10  Recall@10  NDCG@10  Catalogue coverage
+Content-Based      centered          0.0      0.017368   0.002891 0.018667            0.158383
+Content-Based      centered          0.5      0.018158   0.004323 0.020584            0.223539
+Content-Based      centered          1.0      0.018947   0.004340 0.021372            0.225856
+Content-Based      centered          2.0      0.018684   0.003722 0.020932            0.235900
+Content-Based positive_only          0.0      0.016579   0.003005 0.017595            0.123358
+Content-Based positive_only          0.5      0.017368   0.004161 0.018995            0.155035
+Content-Based positive_only          1.0      0.017895   0.003435 0.018845            0.155550
+Content-Based positive_only          2.0      0.016579   0.003394 0.018270            0.162761
+
+BEST CONTENT-BASED CONFIGURATION
+Model                 Content-Based
+Weight mode                centered
+Year weight                     1.0
+Precision@10               0.018947
+Recall@10                   0.00434
+NDCG@10                    0.021372
+Catalogue coverage         0.225856
+
+Computing User-Based Cosine similarities...
+Evaluating User-Based Cosine, k=1
+{'Precision@10': 0.03368421052631579, 'Recall@10': 0.014033362430708556, 'NDCG@10': 0.038637550712607785, 'Catalogue coverage': 0.15348956992016483}
+Evaluating User-Based Cosine, k=2
+{'Precision@10': 0.03605263157894737, 'Recall@10': 0.017830356990756812, 'NDCG@10': 0.041218934235095324, 'Catalogue coverage': 0.20885912953901623}
+Evaluating User-Based Cosine, k=3
+{'Precision@10': 0.03894736842105263, 'Recall@10': 0.016880942311676788, 'NDCG@10': 0.043684610934065296, 'Catalogue coverage': 0.23770280710790626}
+Evaluating User-Based Cosine, k=5
+{'Precision@10': 0.04236842105263158, 'Recall@10': 0.016649430419444236, 'NDCG@10': 0.04572321083139057, 'Catalogue coverage': 0.2626834921452485}
+Evaluating User-Based Cosine, k=7
+{'Precision@10': 0.035789473684210524, 'Recall@10': 0.013280185902840257, 'NDCG@10': 0.03768185307188908, 'Catalogue coverage': 0.27298480556270927}
+Evaluating User-Based Cosine, k=9
+{'Precision@10': 0.03657894736842105, 'Recall@10': 0.01044423184785654, 'NDCG@10': 0.037827301029940974, 'Catalogue coverage': 0.2809683234612413}
+Evaluating User-Based Cosine, k=15
+{'Precision@10': 0.02368421052631579, 'Recall@10': 0.006467961612860963, 'NDCG@10': 0.02549764914057325, 'Catalogue coverage': 0.2935874323976307}
+Evaluating User-Based Cosine, k=25
+{'Precision@10': 0.020526315789473688, 'Recall@10': 0.004620044353711483, 'NDCG@10': 0.02083511481161211, 'Catalogue coverage': 0.30208601596703577}
+Evaluating User-Based Cosine, k=35
+{'Precision@10': 0.014210526315789474, 'Recall@10': 0.00509971873972467, 'NDCG@10': 0.014369354132785407, 'Catalogue coverage': 0.3007983517898532}
+Evaluating User-Based Cosine, k=50
+{'Precision@10': 0.010789473684210526, 'Recall@10': 0.0027803323600862303, 'NDCG@10': 0.011926217503133094, 'Catalogue coverage': 0.2848313159927891}
+
+Computing User-Based Pearson similarities...
+Evaluating User-Based Pearson, k=1
+{'Precision@10': 0.013947368421052632, 'Recall@10': 0.006434953775812897, 'NDCG@10': 0.015429601765886937, 'Catalogue coverage': 0.12413082668040175}
+Evaluating User-Based Pearson, k=2
+{'Precision@10': 0.021315789473684208, 'Recall@10': 0.007784183289929879, 'NDCG@10': 0.021681006752002213, 'Catalogue coverage': 0.17228946690703065}
+Evaluating User-Based Pearson, k=3
+{'Precision@10': 0.020263157894736844, 'Recall@10': 0.008824683098249754, 'NDCG@10': 0.023056512229830906, 'Catalogue coverage': 0.19392222508369816}
+Evaluating User-Based Pearson, k=5
+{'Precision@10': 0.02263157894736842, 'Recall@10': 0.007213018539773233, 'NDCG@10': 0.0257761273140733, 'Catalogue coverage': 0.23512747875354106}
+Evaluating User-Based Pearson, k=7
+{'Precision@10': 0.023421052631578943, 'Recall@10': 0.006715426810704698, 'NDCG@10': 0.027444344698530736, 'Catalogue coverage': 0.2572753026010816}
+Evaluating User-Based Pearson, k=9
+{'Precision@10': 0.021315789473684215, 'Recall@10': 0.008313530759162061, 'NDCG@10': 0.026763364814037786, 'Catalogue coverage': 0.26860674736028844}
+Evaluating User-Based Pearson, k=15
+{'Precision@10': 0.015789473684210527, 'Recall@10': 0.004792583041108115, 'NDCG@10': 0.018810587805442102, 'Catalogue coverage': 0.27916559361318566}
+Evaluating User-Based Pearson, k=25
+{'Precision@10': 0.014473684210526316, 'Recall@10': 0.0061317934933758055, 'NDCG@10': 0.016719818758074, 'Catalogue coverage': 0.28174092196755085}
+Evaluating User-Based Pearson, k=35
+{'Precision@10': 0.013947368421052634, 'Recall@10': 0.0056875299294155525, 'NDCG@10': 0.015109700748628946, 'Catalogue coverage': 0.2822559876384239}
+Evaluating User-Based Pearson, k=50
+{'Precision@10': 0.012631578947368423, 'Recall@10': 0.005049993661438238, 'NDCG@10': 0.014400539328621214, 'Catalogue coverage': 0.26912181303116145}
+
+Computing User-Based Jaccard similarities...
+Evaluating User-Based Jaccard, k=1
+{'Precision@10': 0.03236842105263158, 'Recall@10': 0.014622418486906265, 'NDCG@10': 0.036884297826480256, 'Catalogue coverage': 0.16121555498326037}
+Evaluating User-Based Jaccard, k=2
+{'Precision@10': 0.03710526315789474, 'Recall@10': 0.012669021922426799, 'NDCG@10': 0.04010099130635027, 'Catalogue coverage': 0.2158125160958022}
+Evaluating User-Based Jaccard, k=3
+{'Precision@10': 0.035, 'Recall@10': 0.014093485933402355, 'NDCG@10': 0.03906090690329345, 'Catalogue coverage': 0.24027813546227145}
+Evaluating User-Based Jaccard, k=5
+{'Precision@10': 0.034473684210526316, 'Recall@10': 0.013890890642491232, 'NDCG@10': 0.0377294033244965, 'Catalogue coverage': 0.2595930981200103}
+Evaluating User-Based Jaccard, k=7
+{'Precision@10': 0.030000000000000002, 'Recall@10': 0.010990401664615686, 'NDCG@10': 0.03190553971241149, 'Catalogue coverage': 0.2853463816636621}
+Evaluating User-Based Jaccard, k=9
+{'Precision@10': 0.026842105263157896, 'Recall@10': 0.008526658593150082, 'NDCG@10': 0.028546997917922232, 'Catalogue coverage': 0.29873808910636107}
+Evaluating User-Based Jaccard, k=15
+{'Precision@10': 0.021842105263157895, 'Recall@10': 0.003972788257622175, 'NDCG@10': 0.023061031813679196, 'Catalogue coverage': 0.31496265773886173}
+Evaluating User-Based Jaccard, k=25
+{'Precision@10': 0.018947368421052633, 'Recall@10': 0.0031248861092207352, 'NDCG@10': 0.01810502441298425, 'Catalogue coverage': 0.3214009786247747}
+Evaluating User-Based Jaccard, k=35
+{'Precision@10': 0.016578947368421054, 'Recall@10': 0.002428889244083067, 'NDCG@10': 0.016042246828768987, 'Catalogue coverage': 0.31547772340973473}
+Evaluating User-Based Jaccard, k=50
+{'Precision@10': 0.010526315789473684, 'Recall@10': 0.0028137580558545853, 'NDCG@10': 0.011031603380979804, 'Catalogue coverage': 0.31419005923255217}
+
+USER-BASED KNN VALIDATION RESULTS
+         Model Similarity  k  Precision@10  Recall@10  NDCG@10  Catalogue coverage  Seed
+User-Based kNN     Cosine  1      0.033684   0.014033 0.038638            0.153490     0
+User-Based kNN     Cosine  2      0.036053   0.017830 0.041219            0.208859     0
+User-Based kNN     Cosine  3      0.038947   0.016881 0.043685            0.237703     0
+User-Based kNN     Cosine  5      0.042368   0.016649 0.045723            0.262683     0
+User-Based kNN     Cosine  7      0.035789   0.013280 0.037682            0.272985     0
+User-Based kNN     Cosine  9      0.036579   0.010444 0.037827            0.280968     0
+User-Based kNN     Cosine 15      0.023684   0.006468 0.025498            0.293587     0
+User-Based kNN     Cosine 25      0.020526   0.004620 0.020835            0.302086     0
+User-Based kNN     Cosine 35      0.014211   0.005100 0.014369            0.300798     0
+User-Based kNN     Cosine 50      0.010789   0.002780 0.011926            0.284831     0
+User-Based kNN    Pearson  1      0.013947   0.006435 0.015430            0.124131     0
+User-Based kNN    Pearson  2      0.021316   0.007784 0.021681            0.172289     0
+User-Based kNN    Pearson  3      0.020263   0.008825 0.023057            0.193922     0
+User-Based kNN    Pearson  5      0.022632   0.007213 0.025776            0.235127     0
+User-Based kNN    Pearson  7      0.023421   0.006715 0.027444            0.257275     0
+User-Based kNN    Pearson  9      0.021316   0.008314 0.026763            0.268607     0
+User-Based kNN    Pearson 15      0.015789   0.004793 0.018811            0.279166     0
+User-Based kNN    Pearson 25      0.014474   0.006132 0.016720            0.281741     0
+User-Based kNN    Pearson 35      0.013947   0.005688 0.015110            0.282256     0
+User-Based kNN    Pearson 50      0.012632   0.005050 0.014401            0.269122     0
+User-Based kNN    Jaccard  1      0.032368   0.014622 0.036884            0.161216     0
+User-Based kNN    Jaccard  2      0.037105   0.012669 0.040101            0.215813     0
+User-Based kNN    Jaccard  3      0.035000   0.014093 0.039061            0.240278     0
+User-Based kNN    Jaccard  5      0.034474   0.013891 0.037729            0.259593     0
+User-Based kNN    Jaccard  7      0.030000   0.010990 0.031906            0.285346     0
+User-Based kNN    Jaccard  9      0.026842   0.008527 0.028547            0.298738     0
+User-Based kNN    Jaccard 15      0.021842   0.003973 0.023061            0.314963     0
+User-Based kNN    Jaccard 25      0.018947   0.003125 0.018105            0.321401     0
+User-Based kNN    Jaccard 35      0.016579   0.002429 0.016042            0.315478     0
+User-Based kNN    Jaccard 50      0.010526   0.002814 0.011032            0.314190     0
+
+BEST USER-BASED KNN CONFIGURATION
+Model                 User-Based kNN
+Similarity                    Cosine
+k                                  5
+Precision@10                0.042368
+Recall@10                   0.016649
+NDCG@10                     0.045723
+Catalogue coverage          0.262683
+Seed                               0
+n_factors = 1; n_epochs = 20; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.061579 | Recall@10: 0.013900 | NDCG@10: 0.058007 | Catalogue coverage: 0.023178
+n_factors = 1; n_epochs = 20; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.060526 | Recall@10: 0.013285 | NDCG@10: 0.056272 | Catalogue coverage: 0.021890
+n_factors = 1; n_epochs = 20; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.060526 | Recall@10: 0.012847 | NDCG@10: 0.051646 | Catalogue coverage: 0.011847
+n_factors = 1; n_epochs = 20; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.011579 | Recall@10: 0.006469 | NDCG@10: 0.009485 | Catalogue coverage: 0.014422
+n_factors = 1; n_epochs = 20; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.010263 | Recall@10: 0.006215 | NDCG@10: 0.008557 | Catalogue coverage: 0.013649
+n_factors = 1; n_epochs = 20; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.005263 | Recall@10: 0.001519 | NDCG@10: 0.004322 | Catalogue coverage: 0.010301
+n_factors = 1; n_epochs = 100; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.026316 | Recall@10: 0.009408 | NDCG@10: 0.020146 | Catalogue coverage: 0.016740
+n_factors = 1; n_epochs = 100; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.023158 | Recall@10: 0.008366 | NDCG@10: 0.017595 | Catalogue coverage: 0.015710
+n_factors = 1; n_epochs = 100; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.011579 | Recall@10: 0.002724 | NDCG@10: 0.007924 | Catalogue coverage: 0.013907
+n_factors = 1; n_epochs = 100; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.000000 | Recall@10: 0.000000 | NDCG@10: 0.000000 | Catalogue coverage: 0.008241
+n_factors = 1; n_epochs = 100; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.000000 | Recall@10: 0.000000 | NDCG@10: 0.000000 | Catalogue coverage: 0.008241
+n_factors = 1; n_epochs = 100; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.000000 | Recall@10: 0.000000 | NDCG@10: 0.000000 | Catalogue coverage: 0.009529
+n_factors = 5; n_epochs = 20; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.084737 | Recall@10: 0.032920 | NDCG@10: 0.091424 | Catalogue coverage: 0.051507
+n_factors = 5; n_epochs = 20; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.080263 | Recall@10: 0.031407 | NDCG@10: 0.085405 | Catalogue coverage: 0.044553
+n_factors = 5; n_epochs = 20; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.063947 | Recall@10: 0.013718 | NDCG@10: 0.054339 | Catalogue coverage: 0.012619
+n_factors = 5; n_epochs = 20; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.029474 | Recall@10: 0.013608 | NDCG@10: 0.026449 | Catalogue coverage: 0.076487
+n_factors = 5; n_epochs = 20; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.030263 | Recall@10: 0.013996 | NDCG@10: 0.027186 | Catalogue coverage: 0.071594
+n_factors = 5; n_epochs = 20; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.014211 | Recall@10: 0.002834 | NDCG@10: 0.011151 | Catalogue coverage: 0.026526
+n_factors = 5; n_epochs = 100; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.054474 | Recall@10: 0.021495 | NDCG@10: 0.056208 | Catalogue coverage: 0.090652
+n_factors = 5; n_epochs = 100; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.052368 | Recall@10: 0.021926 | NDCG@10: 0.052587 | Catalogue coverage: 0.082668
+n_factors = 5; n_epochs = 100; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.020263 | Recall@10: 0.008321 | NDCG@10: 0.018474 | Catalogue coverage: 0.030646
+n_factors = 5; n_epochs = 100; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.002368 | Recall@10: 0.000891 | NDCG@10: 0.002071 | Catalogue coverage: 0.061293
+n_factors = 5; n_epochs = 100; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.002368 | Recall@10: 0.000726 | NDCG@10: 0.001652 | Catalogue coverage: 0.060778
+n_factors = 5; n_epochs = 100; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.006053 | Recall@10: 0.001504 | NDCG@10: 0.004295 | Catalogue coverage: 0.032707
+n_factors = 20; n_epochs = 20; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.096316 | Recall@10: 0.036342 | NDCG@10: 0.108001 | Catalogue coverage: 0.086273
+n_factors = 20; n_epochs = 20; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.088421 | Recall@10: 0.034826 | NDCG@10: 0.097230 | Catalogue coverage: 0.070564
+n_factors = 20; n_epochs = 20; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.061053 | Recall@10: 0.013632 | NDCG@10: 0.052783 | Catalogue coverage: 0.014679
+n_factors = 20; n_epochs = 20; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.031842 | Recall@10: 0.011989 | NDCG@10: 0.032543 | Catalogue coverage: 0.223539
+n_factors = 20; n_epochs = 20; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.036053 | Recall@10: 0.015848 | NDCG@10: 0.037468 | Catalogue coverage: 0.209374
+n_factors = 20; n_epochs = 20; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.017632 | Recall@10: 0.004919 | NDCG@10: 0.014840 | Catalogue coverage: 0.032192
+n_factors = 20; n_epochs = 100; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.063158 | Recall@10: 0.020093 | NDCG@10: 0.066444 | Catalogue coverage: 0.230749
+n_factors = 20; n_epochs = 100; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.064211 | Recall@10: 0.020061 | NDCG@10: 0.066456 | Catalogue coverage: 0.218388
+n_factors = 20; n_epochs = 100; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.031053 | Recall@10: 0.011059 | NDCG@10: 0.026935 | Catalogue coverage: 0.034509
+n_factors = 20; n_epochs = 100; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.009211 | Recall@10: 0.006629 | NDCG@10: 0.009327 | Catalogue coverage: 0.186969
+n_factors = 20; n_epochs = 100; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.016053 | Recall@10: 0.012383 | NDCG@10: 0.017878 | Catalogue coverage: 0.201391
+n_factors = 20; n_epochs = 100; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.014737 | Recall@10: 0.004246 | NDCG@10: 0.012030 | Catalogue coverage: 0.045583
+n_factors = 50; n_epochs = 20; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.093947 | Recall@10: 0.039171 | NDCG@10: 0.110837 | Catalogue coverage: 0.109967
+n_factors = 50; n_epochs = 20; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.085526 | Recall@10: 0.037129 | NDCG@10: 0.099085 | Catalogue coverage: 0.088849
+n_factors = 50; n_epochs = 20; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.062632 | Recall@10: 0.014202 | NDCG@10: 0.055363 | Catalogue coverage: 0.016225
+n_factors = 50; n_epochs = 20; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.037368 | Recall@10: 0.015586 | NDCG@10: 0.041716 | Catalogue coverage: 0.285346
+n_factors = 50; n_epochs = 20; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.046579 | Recall@10: 0.020838 | NDCG@10: 0.052522 | Catalogue coverage: 0.273242
+n_factors = 50; n_epochs = 20; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.020789 | Recall@10: 0.005292 | NDCG@10: 0.017965 | Catalogue coverage: 0.033479
+n_factors = 50; n_epochs = 100; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.055789 | Recall@10: 0.018455 | NDCG@10: 0.060437 | Catalogue coverage: 0.278393
+n_factors = 50; n_epochs = 100; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.063684 | Recall@10: 0.021581 | NDCG@10: 0.069605 | Catalogue coverage: 0.261653
+n_factors = 50; n_epochs = 100; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.039737 | Recall@10: 0.017485 | NDCG@10: 0.036594 | Catalogue coverage: 0.037085
+n_factors = 50; n_epochs = 100; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.026842 | Recall@10: 0.008637 | NDCG@10: 0.026628 | Catalogue coverage: 0.300283
+n_factors = 50; n_epochs = 100; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.042632 | Recall@10: 0.016045 | NDCG@10: 0.043590 | Catalogue coverage: 0.285346
+n_factors = 50; n_epochs = 100; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.018421 | Recall@10: 0.004469 | NDCG@10: 0.014950 | Catalogue coverage: 0.041978
+n_factors = 200; n_epochs = 20; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.083684 | Recall@10: 0.029420 | NDCG@10: 0.093100 | Catalogue coverage: 0.154005
+n_factors = 200; n_epochs = 20; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.083158 | Recall@10: 0.032221 | NDCG@10: 0.089319 | Catalogue coverage: 0.124903
+n_factors = 200; n_epochs = 20; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.062368 | Recall@10: 0.014556 | NDCG@10: 0.058966 | Catalogue coverage: 0.022405
+n_factors = 200; n_epochs = 20; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.062105 | Recall@10: 0.020151 | NDCG@10: 0.067693 | Catalogue coverage: 0.257275
+n_factors = 200; n_epochs = 20; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.068421 | Recall@10: 0.027798 | NDCG@10: 0.077607 | Catalogue coverage: 0.233067
+n_factors = 200; n_epochs = 20; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.026579 | Recall@10: 0.008284 | NDCG@10: 0.024601 | Catalogue coverage: 0.034509
+n_factors = 200; n_epochs = 100; learning rate = 0.005; regularization = 0.01. | Precision@10: 0.066579 | Recall@10: 0.024161 | NDCG@10: 0.072816 | Catalogue coverage: 0.242081
+n_factors = 200; n_epochs = 100; learning rate = 0.005; regularization = 0.02. | Precision@10: 0.068947 | Recall@10: 0.024197 | NDCG@10: 0.076070 | Catalogue coverage: 0.224826
+n_factors = 200; n_epochs = 100; learning rate = 0.005; regularization = 0.1. | Precision@10: 0.047895 | Recall@10: 0.018069 | NDCG@10: 0.046390 | Catalogue coverage: 0.043523
+n_factors = 200; n_epochs = 100; learning rate = 0.05; regularization = 0.01. | Precision@10: 0.069211 | Recall@10: 0.022171 | NDCG@10: 0.077497 | Catalogue coverage: 0.241823
+n_factors = 200; n_epochs = 100; learning rate = 0.05; regularization = 0.02. | Precision@10: 0.073684 | Recall@10: 0.029048 | NDCG@10: 0.086551 | Catalogue coverage: 0.225856
+n_factors = 200; n_epochs = 100; learning rate = 0.05; regularization = 0.1. | Precision@10: 0.020263 | Recall@10: 0.006152 | NDCG@10: 0.017170 | Catalogue coverage: 0.043523
+
+Matrix factorization validation comparison:
+  k   n    lr  reg  Precision@10  Recall@10  NDCG@10  Catalogue coverage
+  1  20 0.005 0.01      0.061579   0.013900 0.058007            0.023178
+  1  20 0.005 0.02      0.060526   0.013285 0.056272            0.021890
+  1  20 0.005 0.10      0.060526   0.012847 0.051646            0.011847
+  1  20 0.050 0.01      0.011579   0.006469 0.009485            0.014422
+  1  20 0.050 0.02      0.010263   0.006215 0.008557            0.013649
+  1  20 0.050 0.10      0.005263   0.001519 0.004322            0.010301
+  1 100 0.005 0.01      0.026316   0.009408 0.020146            0.016740
+  1 100 0.005 0.02      0.023158   0.008366 0.017595            0.015710
+  1 100 0.005 0.10      0.011579   0.002724 0.007924            0.013907
+  1 100 0.050 0.01      0.000000   0.000000 0.000000            0.008241
+  1 100 0.050 0.02      0.000000   0.000000 0.000000            0.008241
+  1 100 0.050 0.10      0.000000   0.000000 0.000000            0.009529
+  5  20 0.005 0.01      0.084737   0.032920 0.091424            0.051507
+  5  20 0.005 0.02      0.080263   0.031407 0.085405            0.044553
+  5  20 0.005 0.10      0.063947   0.013718 0.054339            0.012619
+  5  20 0.050 0.01      0.029474   0.013608 0.026449            0.076487
+  5  20 0.050 0.02      0.030263   0.013996 0.027186            0.071594
+  5  20 0.050 0.10      0.014211   0.002834 0.011151            0.026526
+  5 100 0.005 0.01      0.054474   0.021495 0.056208            0.090652
+  5 100 0.005 0.02      0.052368   0.021926 0.052587            0.082668
+  5 100 0.005 0.10      0.020263   0.008321 0.018474            0.030646
+  5 100 0.050 0.01      0.002368   0.000891 0.002071            0.061293
+  5 100 0.050 0.02      0.002368   0.000726 0.001652            0.060778
+  5 100 0.050 0.10      0.006053   0.001504 0.004295            0.032707
+ 20  20 0.005 0.01      0.096316   0.036342 0.108001            0.086273
+ 20  20 0.005 0.02      0.088421   0.034826 0.097230            0.070564
+ 20  20 0.005 0.10      0.061053   0.013632 0.052783            0.014679
+ 20  20 0.050 0.01      0.031842   0.011989 0.032543            0.223539
+ 20  20 0.050 0.02      0.036053   0.015848 0.037468            0.209374
+ 20  20 0.050 0.10      0.017632   0.004919 0.014840            0.032192
+ 20 100 0.005 0.01      0.063158   0.020093 0.066444            0.230749
+ 20 100 0.005 0.02      0.064211   0.020061 0.066456            0.218388
+ 20 100 0.005 0.10      0.031053   0.011059 0.026935            0.034509
+ 20 100 0.050 0.01      0.009211   0.006629 0.009327            0.186969
+ 20 100 0.050 0.02      0.016053   0.012383 0.017878            0.201391
+ 20 100 0.050 0.10      0.014737   0.004246 0.012030            0.045583
+ 50  20 0.005 0.01      0.093947   0.039171 0.110837            0.109967
+ 50  20 0.005 0.02      0.085526   0.037129 0.099085            0.088849
+ 50  20 0.005 0.10      0.062632   0.014202 0.055363            0.016225
+ 50  20 0.050 0.01      0.037368   0.015586 0.041716            0.285346
+ 50  20 0.050 0.02      0.046579   0.020838 0.052522            0.273242
+ 50  20 0.050 0.10      0.020789   0.005292 0.017965            0.033479
+ 50 100 0.005 0.01      0.055789   0.018455 0.060437            0.278393
+ 50 100 0.005 0.02      0.063684   0.021581 0.069605            0.261653
+ 50 100 0.005 0.10      0.039737   0.017485 0.036594            0.037085
+ 50 100 0.050 0.01      0.026842   0.008637 0.026628            0.300283
+ 50 100 0.050 0.02      0.042632   0.016045 0.043590            0.285346
+ 50 100 0.050 0.10      0.018421   0.004469 0.014950            0.041978
+200  20 0.005 0.01      0.083684   0.029420 0.093100            0.154005
+200  20 0.005 0.02      0.083158   0.032221 0.089319            0.124903
+200  20 0.005 0.10      0.062368   0.014556 0.058966            0.022405
+200  20 0.050 0.01      0.062105   0.020151 0.067693            0.257275
+200  20 0.050 0.02      0.068421   0.027798 0.077607            0.233067
+200  20 0.050 0.10      0.026579   0.008284 0.024601            0.034509
+200 100 0.005 0.01      0.066579   0.024161 0.072816            0.242081
+200 100 0.005 0.02      0.068947   0.024197 0.076070            0.224826
+200 100 0.005 0.10      0.047895   0.018069 0.046390            0.043523
+200 100 0.050 0.01      0.069211   0.022171 0.077497            0.241823
+200 100 0.050 0.02      0.073684   0.029048 0.086551            0.225856
+200 100 0.050 0.10      0.020263   0.006152 0.017170            0.043523
+
+Best configuration by validation NDCG@10: n_factors=50, n_epochs=20, learning rate=0.005, regularization=0.01
+Results saved to outputs/MF_SVD_validation_results.csv. Test set remains untouched.
+
+Validation complete. Starting final test evaluation...
+Choices frozen in outputs\frozen_test_config.json
+Final evaluation: refit on 800,167 ratings; 1135 target users
+Frozen item-kNN: {'similarity': 'Pearson', 'k': 1}; user-kNN: {'similarity': 'Cosine', 'k': 5}
+Frozen MF: {'n_factors': 50, 'n_epochs': 20, 'lr_all': 0.005, 'reg_all': 0.01, 'random_state': 1}; Content-Based: {'weight_mode': 'centered', 'year_weight': 1.0}
+Frozen MMR: {'lambda': 0.93, 'base_popularity_variant': 'All training history; count ratings>=4'}
+Computing Pearson similarities from train+validation...
+kNN test metrics: {'Precision@10': 0.046947935368043085, 'Recall@10': 0.012134643976862104, 'NDCG@10': 0.0477808431571642, 'Catalogue coverage': 0.2297192892093742}
+Evaluating on test: All training history; count ratings>=3
+Evaluating on test: All training history; count ratings>=4
+Evaluating on test: All training history; count ratings>=5
+Evaluating on test: Last 90 days; count ratings>=3
+Evaluating on test: Last 90 days; count ratings>=4
+Evaluating on test: Last 90 days; count ratings>=5
+Evaluating on test: Last 30 days; count ratings>=3
+Evaluating on test: Last 30 days; count ratings>=4
+Evaluating on test: Last 30 days; count ratings>=5
+User-Based kNN test metrics: {'Precision@10': 0.053770197486535005, 'Recall@10': 0.013437608527012056, 'NDCG@10': 0.05537481156507415, 'Catalogue coverage': 0.39170744269894414}
+Fitting Matrix Factorization using frozen settings: {'n_factors': 50, 'n_epochs': 20, 'lr_all': 0.005, 'reg_all': 0.01, 'random_state': 1}
+Matrix Factorization test metrics: {'Precision@10': 0.12899461400359066, 'Recall@10': 0.0349386763290745, 'NDCG@10': 0.1413289848334931, 'Catalogue coverage': 0.16765387586917332}
+Content-Based final test metrics: {'Precision@10': 0.02576301615798923, 'Recall@10': 0.006852175822698974, 'NDCG@10': 0.02950300496109343, 'Catalogue coverage': 0.3342776203966006}
+Evaluating MMR with frozen settings: {'lambda': 0.93, 'base_popularity_variant': 'All training history; count ratings>=4'}
+MMR final test metrics: {'Precision@10': 0.21077199281867146, 'Recall@10': 0.05460344699511977, 'NDCG@10': 0.2278212046966798, 'Catalogue coverage': 0.03296420293587433}
+
+Final test results:
+                     Model                                                      Variant / settings      Similarity  k  Precision@10  Recall@10  NDCG@10  Catalogue coverage
+            Item-based kNN                  Item-mean-centered; positive neighbors; full catalogue         Pearson  1      0.046948   0.012135 0.047781            0.229719
+              Most popular                                  All training history; count ratings>=3                         0.203770   0.050429 0.218407            0.034252
+              Most popular                                  All training history; count ratings>=4                         0.209964   0.054121 0.226437            0.033222
+              Most popular                                  All training history; count ratings>=5                         0.212029   0.055813 0.226531            0.031934
+              Most popular                                          Last 90 days; count ratings>=3                         0.202603   0.052948 0.215380            0.031677
+              Most popular                                          Last 90 days; count ratings>=4                         0.209246   0.055937 0.223290            0.031419
+              Most popular                                          Last 90 days; count ratings>=5                         0.208707   0.054361 0.223852            0.029616
+              Most popular                                          Last 30 days; count ratings>=3                         0.200628   0.052868 0.214295            0.031161
+              Most popular                                          Last 30 days; count ratings>=4                         0.206822   0.054296 0.221165            0.031419
+              Most popular                                          Last 30 days; count ratings>=5                         0.209425   0.054616 0.223589            0.029616
+            User-Based kNN                  User-mean-centered; positive neighbors; full catalogue          Cosine  5      0.053770   0.013438 0.055375            0.391707
+Matrix factorization (SVD)                   n_factors=50, n_epochs=20, lr_all=0.005, reg_all=0.01                         0.128995   0.034939 0.141329            0.167654
+             Content-Based                                   weight_mode=centered; year_weight=1.0          Cosine         0.025763   0.006852 0.029503            0.334278
+                       MMR Base=Most Popular (All training history; count ratings>=4); lambda=0.93 Cosine (genres) 10      0.210772   0.054603 0.227821            0.032964
+Saved results.csv. Model choices remain the ones selected on validation.
+
+Running analysis: C:\Users\Vasilii\anaconda3\python.exe -m src.equal_budget_sensitivity
+Reproducibility check PASSED.
+
+EQUAL-BUDGET SENSITIVITY RESULTS
+               Model  Original budget  Full-search best NDCG  Equal-budget median NDCG  Equal-budget 5th percentile  Equal-budget 95th percentile
+      Item-Based kNN               30               0.036117                  0.024707                     0.008510                      0.036117
+        Most Popular                9               0.172592                  0.172592                     0.172025                      0.172592
+       Content-Based                8               0.021372                  0.021372                     0.021372                      0.021372
+      User-Based kNN               30               0.045723                  0.041219                     0.037682                      0.045723
+Matrix Factorization               60               0.110837                  0.093100                     0.060437                      0.110837
+
+Saved: outputs\equal_budget_sensitivity.csv
+
+Running analysis: C:\Users\Vasilii\anaconda3\python.exe -m src.statistical_analysis --data-dir data\ml-1m
+Reusing frozen choices from outputs\frozen_test_config.json
+Target users: 1135; history ratings: 800,167
+Scoring frozen Most Popular: All training history; count ratings>=4
+Refitting frozen MF: {'n_factors': 50, 'n_epochs': 20, 'lr_all': 0.005, 'reg_all': 0.01, 'random_state': 1}
+
+PAIRED USER-LEVEL NDCG@10 COMPARISON
+                                                                        Comparison  User_count  MF_mean_NDCG@10  Popular_mean_NDCG@10  Mean_difference_MF_minus_Popular  Bootstrap_95pct_CI_low  Bootstrap_95pct_CI_high  Two_sided_paired_sign_flip_p  Permutation_count  Bootstrap_count  Random_seed
+MF (best new model on validation) minus Most Popular (best baseline on validation)        1114         0.141329              0.226437                         -0.085108               -0.096986                -0.073405                       0.00005              20000            10000           42
+
+Means verified against the original results.csv.
+Saved outputs/statistical_per_user_ndcg.csv
+Saved outputs/statistical_paired_comparison.csv
+
+Running analysis: C:\Users\Vasilii\anaconda3\python.exe -m src.mmr_statistical_analysis --data-dir data\ml-1m
+MMR paired analysis: frozen lambda=0.93; base=All training history; count ratings>=4
+                                   Comparison  Lambda                Base popularity variant  User_count  MMR_mean_NDCG@10  Popular_mean_NDCG@10  Mean_difference_MMR_minus_Popular  Bootstrap_95pct_CI_low  Bootstrap_95pct_CI_high  Two_sided_paired_sign_flip_p  Permutation_count  Bootstrap_count  Random_seed
+Frozen MMR minus its frozen Most Popular base    0.93 All training history; count ratings>=4        1114          0.227821              0.226437                           0.001385                0.000162                 0.002599                      0.026499              20000            10000           42
+
+Running analysis: C:\Users\Vasilii\anaconda3\python.exe -m src.disaggregated_analysis --data-dir data\ml-1m
+Frozen settings loaded from outputs\frozen_test_config.json
+History ratings: 800,167; test ratings: 200,042
+Target users: 1135; overall evaluable users: 1114
+Activity median: 143.5; low=557, high=557
+Test time median (UTC): 2000-12-29 23:43:10.500000+00:00; early ratings=100,021, late ratings=100,021
+
+[1/5] Item-Based kNN
+  All eligible users: users=1114, NDCG@10=0.047781
+  Low activity: users=557, NDCG@10=0.053471
+  High activity: users=557, NDCG@10=0.042091
+  Early test: users=490, NDCG@10=0.020661
+  Late test: users=986, NDCG@10=0.044599
+
+[2/5] Most Popular (validation-selected variant)
+  All eligible users: users=1114, NDCG@10=0.226437
+  Low activity: users=557, NDCG@10=0.241964
+  High activity: users=557, NDCG@10=0.210910
+  Early test: users=490, NDCG@10=0.124322
+  Late test: users=986, NDCG@10=0.196931
+
+[3/5] User-Based kNN
+  All eligible users: users=1114, NDCG@10=0.055375
+  Low activity: users=557, NDCG@10=0.066634
+  High activity: users=557, NDCG@10=0.044116
+  Early test: users=490, NDCG@10=0.031707
+  Late test: users=986, NDCG@10=0.047635
+
+[4/5] Matrix Factorization
+  All eligible users: users=1114, NDCG@10=0.141329
+  Low activity: users=557, NDCG@10=0.131033
+  High activity: users=557, NDCG@10=0.151625
+  Early test: users=490, NDCG@10=0.077378
+  Late test: users=986, NDCG@10=0.125139
+
+[5/5] Content-Based
+  All eligible users: users=1114, NDCG@10=0.029503
+  Low activity: users=557, NDCG@10=0.037867
+  High activity: users=557, NDCG@10=0.021139
+  Early test: users=490, NDCG@10=0.015882
+  Late test: users=986, NDCG@10=0.025527
+
+All five OVERALL results agree with results.csv.
+
+NDCG@10 by model and group:
+Group                       All eligible users  Early test  High activity  Late test  Low activity
+Model
+Content-Based                         0.029503    0.015882       0.021139   0.025527      0.037867
+Item-based kNN                        0.047781    0.020661       0.042091   0.044599      0.053471
+Matrix factorization (SVD)            0.141329    0.077378       0.151625   0.125139      0.131033
+Most popular                          0.226437    0.124322       0.210910   0.196931      0.241964
+User-Based kNN                        0.055375    0.031707       0.044116   0.047635      0.066634
+
+Saved outputs\disaggregated_results.csv
+
+Running analysis: C:\Users\Vasilii\anaconda3\python.exe -m src.sparsity_ablation --data-dir data\ml-1m
+Common evaluable users: 1004
+
+Evaluating Item-Based kNN with 100% training data...
+NDCG@10: 0.045156
+
+Evaluating Item-Based kNN with 50% training data...
+NDCG@10: 0.052238
+
+Evaluating Item-Based kNN with 20% training data...
+NDCG@10: 0.062483
+
+Evaluating Most Popular with 100% training data...
+NDCG@10: 0.218635
+
+Evaluating Most Popular with 50% training data...
+NDCG@10: 0.217860
+
+Evaluating Most Popular with 20% training data...
+NDCG@10: 0.217528
+
+Evaluating User-Based kNN with 100% training data...
+NDCG@10: 0.052190
+
+Evaluating User-Based kNN with 50% training data...
+NDCG@10: 0.065209
+
+Evaluating User-Based kNN with 20% training data...
+NDCG@10: 0.030440
+
+Evaluating Matrix Factorization with 100% training data...
+NDCG@10: 0.141198
+
+Evaluating Matrix Factorization with 50% training data...
+NDCG@10: 0.116905
+
+Evaluating Matrix Factorization with 20% training data...
+NDCG@10: 0.095533
+
+Evaluating Content-Based with 100% training data...
+NDCG@10: 0.026564
+
+Evaluating Content-Based with 50% training data...
+NDCG@10: 0.022883
+
+Evaluating Content-Based with 20% training data...
+NDCG@10: 0.022669
+
+FINAL SPARSITY ABLATION RESULTS
+Training fraction          0.2       0.5       1.0
+Model
+Content-Based         0.022669  0.022883  0.026564
+Item-Based kNN        0.062483  0.052238  0.045156
+Matrix Factorization  0.095533  0.116905  0.141198
+Most Popular          0.217528  0.217860  0.218635
+User-Based kNN        0.030440  0.065209  0.052190
+
+Saved: outputs\sparsity_ablation_results.csv
+
+All Part 2 and Part 3 analyses completed successfully.
